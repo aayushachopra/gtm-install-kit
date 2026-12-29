@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { decideRule } from '../../src/setup/compile.ts';
 import { connectCrm } from '../../src/crm/index.ts';
-import { runSignal, setPaused } from '../../src/workflow/engine.ts';
+import { setPaused } from '../../src/workflow/pause.ts';
+import { runSignal } from '../../src/workflow/run.ts';
 import { enterShadow, goLive } from '../../src/setup/golive.ts';
 import { doctor, unreachablePlays } from '../../src/setup/handoff.ts';
 import { closeMisfire, expectOf, reportMisfire, STOP_CODES } from '../../src/quality/misfire.ts';
@@ -144,7 +145,7 @@ describe('gtm misfire --expect', () => {
     const found = [
       ...[...source('fit/policy.ts').matchAll(/\b(?:skipped|blocked)\('([A-Z_]+)'/g)],
       ...[...source('drafting/draft.ts').matchAll(/\badd\('([A-Z_]+)'/g)],
-      ...[...source('workflow/engine.ts').matchAll(/looksLikeOrders\(signal\.detail\)\) return stop\(blocked\('([A-Z_]+)'/g)],
+      ...[...source('workflow/run.ts').matchAll(/looksLikeOrders\(signal\.detail\)\) return stop\(blocked\('([A-Z_]+)'/g)],
     ].map((m) => m[1]!);
     expect(found.length).toBeGreaterThan(20);
     expect([...new Set(found)].sort()).toEqual([...STOP_CODES].sort());

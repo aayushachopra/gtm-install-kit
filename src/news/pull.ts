@@ -1,6 +1,8 @@
 // Looks for news on watched accounts and hands each new signal to the engine.
 // It exists because a HubSpot service key cannot receive webhooks: signals are pulled on a schedule, or pushed by another tool.
-import { missedWhilePaused, runSignal, type Kit, type Outcome } from '../workflow/engine.ts';
+import type { Kit, Outcome } from '../workflow/kit.ts';
+import { missedWhilePaused } from '../workflow/pause.ts';
+import { runSignal } from '../workflow/run.ts';
 import { RulesError, watchList, type Signal } from '../fit/rules.ts';
 import { SourceError } from './sources/types.ts';
 

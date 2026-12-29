@@ -24,12 +24,20 @@ const read = (file: string) => {
 describe('boundaries', () => {
   it('only the engine writes to a CRM, and in one place', () => {
     // verify.ts is the one exception: a single task, only on a test or sandbox account, only from the terminal.
-    expect(using(/\bcrm\.write\(/)).toEqual(['setup/verify.ts', 'workflow/engine.ts']);
+    expect(using(/\bcrm\.write\(/)).toEqual(['setup/verify.ts', 'workflow/execute.ts']);
     expect(read('setup/verify.ts').match(/crm\.write\(/g)).toHaveLength(1);
     expect(read('setup/verify.ts').indexOf('TEST_ACCOUNTS.includes')).toBeLessThan(read('setup/verify.ts').indexOf('crm.write('));
     expect(read('setup/verify.ts').indexOf('SF_TEST_TYPES.includes')).toBeLessThan(read('setup/verify.ts').indexOf('crm.write('));
     expect(using(/from '[^']*\/verify\.ts'/)).toEqual(['cli.ts']);
-    expect(read('workflow/engine.ts').match(/crm\.write\(/g)).toHaveLength(1);
+    expect(read('workflow/execute.ts').match(/crm\.write\(/g)).toHaveLength(1);
+  });
+  it('a write is reached only through an approval', () => {
+    // The charter tests call it directly, to prove that it refuses.
+    expect(using(/import \{[^}]*\bexecute\b[^}]*\} from '[^']*\/execute\.ts'/)).toEqual(['quality/evals.ts', 'workflow/approval.ts']);
+    expect(read('workflow/approval.ts')).not.toMatch(/\bcrm\b/);
+  });
+  it('the queue, the wording and the story of a run change nothing', () => {
+    for (const f of ['workflow/queue.ts', 'workflow/message.ts', 'workflow/story.ts']) expect(read(f)).not.toMatch(/\.(event|tx|setRun|addRun|addDraft|addSignal|addApproval|spend|voidApprovals|startExecution|finishExecution|write)\(/);
   });
   it('only one file talks to a model', () => expect(using(/@anthropic-ai\/sdk|spawn\(/)).toEqual(['drafting/model.ts']));
   it('a model is only ever asked through a charter', () => expect(using(/\.ask\(/)).toEqual(['drafting/agents.ts']));
@@ -39,7 +47,7 @@ describe('boundaries', () => {
     expect(sources.length).toBeGreaterThan(3);
     for (const f of sources) {
       expect(source[f]).not.toMatch(/\b(execute|approve|issueApproval|decideRule)\(|\.write\(|\.create\(|\.query\(|method:/);
-      expect(source[f]).not.toMatch(/from '[^']*\/(engine|crm\/(hubspot|local|index))\.ts'/);
+      expect(source[f]).not.toMatch(/from '[^']*\/(workflow\/(?!store\.ts)[\w-]+|crm\/(hubspot|local|index))\.ts'/);
     }
   });
   it('only "gtm verify" can say a connection is verified live', () => expect(using(/\bsaveVerified\(/)).toEqual(['setup/connections.ts', 'setup/verify.ts']));

@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { stringify } from 'yaml';
 import type { Company } from '../crm/types.ts';
-import type { Kit } from '../workflow/engine.ts';
+import type { Kit } from '../workflow/kit.ts';
 import { judge, loadFrozen, replay, type Frozen } from './evals.ts';
 import { RulesError, type Customer } from '../fit/rules.ts';
 

@@ -8,7 +8,7 @@ import { HubSpotCrm } from '../../src/crm/hubspot.ts';
 import type { SalesforceApi } from '../../src/crm/salesforce-api.ts';
 import { SalesforceCrm } from '../../src/crm/salesforce.ts';
 import type { Company, Contact } from '../../src/crm/types.ts';
-import { runSignal } from '../../src/workflow/engine.ts';
+import { runSignal } from '../../src/workflow/run.ts';
 import { runEvals } from '../../src/quality/evals.ts';
 import { contactStop, onNeverContactList, optedOut, plan } from '../../src/fit/policy.ts';
 import { pull } from '../../src/news/pull.ts';

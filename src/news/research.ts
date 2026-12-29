@@ -2,7 +2,7 @@
 // propose the fact, with the sentence that states it. A person accepts or rejects each one. Nothing here writes to a CRM.
 import { countCall, loadCharter, ResearchSchema, runAgent, type AgentRun } from '../drafting/agents.ts';
 import { looksLikeOrders } from '../drafting/draft.ts';
-import type { Decision, Kit } from '../workflow/engine.ts';
+import type { Decision, Kit } from '../workflow/kit.ts';
 import { ModelError, type Model } from '../drafting/model.ts';
 import { approverNamed, approversListed } from '../fit/policy.ts';
 import { toFact, type Condition, type Scalar } from '../fit/rules.ts';

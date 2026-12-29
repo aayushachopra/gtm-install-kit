@@ -3,7 +3,14 @@
 import { describe, expect, it } from 'vitest';
 import type { Company, CrmWrite } from '../../src/crm/types.ts';
 import { loadCriteria } from '../../src/setup/criteria.ts';
-import { afterEmail, approve, edit, execute, explain, issueApproval, missedWhilePaused, pending, reject, runSignal, setPaused, type Kit } from '../../src/workflow/engine.ts';
+import { approve, edit, issueApproval, reject } from '../../src/workflow/approval.ts';
+import { execute } from '../../src/workflow/execute.ts';
+import type { Kit } from '../../src/workflow/kit.ts';
+import { afterEmail } from '../../src/workflow/message.ts';
+import { missedWhilePaused, setPaused } from '../../src/workflow/pause.ts';
+import { pending } from '../../src/workflow/queue.ts';
+import { runSignal } from '../../src/workflow/run.ts';
+import { explain } from '../../src/workflow/story.ts';
 import { rollback } from '../../src/setup/golive.ts';
 import { insights } from '../../src/quality/insights.ts';
 import { approverNamed, plan } from '../../src/fit/policy.ts';

@@ -3,7 +3,11 @@
 import { McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { z } from 'zod';
-import { askPermission, bodyText, explain, openKit, pending, runSignal } from './workflow/engine.ts';
+import { openKit } from './workflow/kit.ts';
+import { bodyText } from './workflow/message.ts';
+import { pending } from './workflow/queue.ts';
+import { askPermission, runSignal } from './workflow/run.ts';
+import { explain } from './workflow/story.ts';
 import { evidenceFor } from './drafting/draft.ts';
 import { plan, requestAction } from './fit/policy.ts';
 import { listCustomers, sampleSignals } from './fit/rules.ts';

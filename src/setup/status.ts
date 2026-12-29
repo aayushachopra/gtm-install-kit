@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { readVerified } from './connections.ts';
 import { changedSinceSigned, entitlementsMatch, loadCriteria, signatureLine } from './criteria.ts';
 import { coverage, loadFrozen, runEvals, type Result } from '../quality/evals.ts';
-import type { Kit } from '../workflow/engine.ts';
+import type { Kit } from '../workflow/kit.ts';
 import { doctor, onlyNotesDiffer, readLog, lastDecision, sourceProblems, unreadRuleParts, type Check } from './handoff.ts';
 import { bar } from './shadow.ts';
 import { missingLimits, type Customer } from '../fit/rules.ts';

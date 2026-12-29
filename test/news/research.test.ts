@@ -1,7 +1,10 @@
 // The model in these tests is a function that returns what it is told to. Nothing here touches a network.
 import { describe, expect, it } from 'vitest';
 import { saysWhere } from '../../src/drafting/draft.ts';
-import { approve, explain, runSignal, type Kit } from '../../src/workflow/engine.ts';
+import { approve } from '../../src/workflow/approval.ts';
+import type { Kit } from '../../src/workflow/kit.ts';
+import { runSignal } from '../../src/workflow/run.ts';
+import { explain } from '../../src/workflow/story.ts';
 import { ModelError, type Model } from '../../src/drafting/model.ts';
 import { acceptFact, answerType, investigate, openProposals, proposalLine, rejectFact, research, SYSTEM, type Question, type Sent } from '../../src/news/research.ts';
 import { kitFor } from '../helpers.ts';

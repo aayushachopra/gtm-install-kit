@@ -1,7 +1,11 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { approve, execute, explain, issueApproval, pending, runSignal } from '../../src/workflow/engine.ts';
+import { approve, issueApproval } from '../../src/workflow/approval.ts';
+import { execute } from '../../src/workflow/execute.ts';
+import { pending } from '../../src/workflow/queue.ts';
+import { runSignal } from '../../src/workflow/run.ts';
+import { explain } from '../../src/workflow/story.ts';
 import { enterShadow, goLive, noGo, rollback } from '../../src/setup/golive.ts';
 import { signCriteria } from '../../src/setup/criteria.ts';
 import { accept } from '../../src/setup/handoff.ts';

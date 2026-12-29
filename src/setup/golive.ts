@@ -1,7 +1,7 @@
 // The only file that changes a customer's mode: into shadow, live, and back again.
 // It never writes to a CRM and never approves a draft.
 import { entitlementsMatch, loadCriteria, signatureLine } from './criteria.ts';
-import type { Decision, Kit } from '../workflow/engine.ts';
+import type { Decision, Kit } from '../workflow/kit.ts';
 import { approverNamed, approversListed } from '../fit/policy.ts';
 import { status, type Evidence } from './status.ts';
 import { bar, gradesOf, progress } from './shadow.ts';

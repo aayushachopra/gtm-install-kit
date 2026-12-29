@@ -3,7 +3,12 @@
 import type { AddressInfo } from 'node:net';
 import { describe, expect, it } from 'vitest';
 import { CrmError, type Company } from '../../src/crm/types.ts';
-import { approve, execute, issueApproval, pending, runSignal, setPaused, type Decision, type Kit } from '../../src/workflow/engine.ts';
+import { approve, issueApproval } from '../../src/workflow/approval.ts';
+import { execute } from '../../src/workflow/execute.ts';
+import type { Decision, Kit } from '../../src/workflow/kit.ts';
+import { setPaused } from '../../src/workflow/pause.ts';
+import { pending } from '../../src/workflow/queue.ts';
+import { runSignal } from '../../src/workflow/run.ts';
 import type { MarketingSource } from '../../src/news/sources/types.ts';
 import { hash, newId } from '../../src/workflow/store.ts';
 import { leftPage, queuePage, type Ctx } from '../../src/screens/ui/screens.ts';

@@ -2,14 +2,14 @@
 
 The kit turns a buying signal into a CRM task that a named person approved. A model may write the words. Ordinary code makes every decision, and one function does every write.
 
-**Contents:** [Design rules](#design-rules) · [One signal, start to finish](#one-signal-start-to-finish) · [Run states](#run-states) · [The decision](#the-decision) · [The draft check](#the-draft-check) · [Approval and the write](#approval-and-the-write) · [One recorded run](#one-recorded-run) · [Who may do what](#who-may-do-what) · [Where signals come from](#where-signals-come-from) · [The research path](#the-research-path) · [What a play can carry](#what-a-play-can-carry) · [Three modes](#three-modes) · [CRM adapters](#crm-adapters) · [Model calls](#model-calls) · [MCP servers](#mcp-servers) · [Data](#data) · [When something fails](#when-something-fails) · [Threat model](#threat-model) · [How the design is tested](#how-the-design-is-tested) · [Where to make a change](#where-to-make-a-change) · [Limits](#limits)
+**Contents:** [Design rules](#design-rules) · [One signal, start to finish](#one-signal-start-to-finish) · [Inside the workflow](#inside-the-workflow) · [Run states](#run-states) · [The decision](#the-decision) · [The draft check](#the-draft-check) · [Approval and the write](#approval-and-the-write) · [One recorded run](#one-recorded-run) · [Who may do what](#who-may-do-what) · [Where signals come from](#where-signals-come-from) · [The research path](#the-research-path) · [What a play can carry](#what-a-play-can-carry) · [Three modes](#three-modes) · [CRM adapters](#crm-adapters) · [Model calls](#model-calls) · [MCP servers](#mcp-servers) · [Data](#data) · [When something fails](#when-something-fails) · [Threat model](#threat-model) · [How the design is tested](#how-the-design-is-tested) · [Where to make a change](#where-to-make-a-change) · [Limits](#limits)
 
 ## Design rules
 
 Everything below follows from seven rules.
 
 1. **The model writes and code decides.** A prompt can be talked out of a rule. A tested function cannot.
-2. **One function writes to a customer's CRM.** `execute` in `workflow/engine.ts` is the only path from an approved draft to a record. `gtm verify` is the one exception, and it is described under [CRM adapters](#crm-adapters).
+2. **One function writes to a customer's CRM.** `execute` in `workflow/execute.ts` is the only path from an approved draft to a record. `gtm verify` is the one exception, and it is described under [CRM adapters](#crm-adapters).
 3. **Unknown is a third answer.** A blank CRM field is neither yes nor no. An unanswered opt-out question stops the run.
 4. **An approval covers exact content.** It names one draft, one text, one account and one version of the rules. Change any of them and it is void.
 5. **Everything is asked twice.** The checks that ran before the draft run again on fresh CRM data before the write.
@@ -39,14 +39,54 @@ flowchart TD
     V -->|passes| T[One CRM task]
 ```
 
-1. **Receive.** Validate it, check the pause switch, refuse repeats (`workflow/engine.ts`, `runSignal`). The repeat check and the insert share one transaction, so two copies arriving together cannot both start. Signal text that reads like orders to an AI is stopped here, before the CRM is asked anything.
+1. **Receive.** Validate it, check the pause switch, refuse repeats (`runSignal` in `workflow/run.ts`). The repeat check and the insert share one transaction, so two copies arriving together cannot both start. Signal text that reads like orders to an AI is stopped here, before the CRM is asked anything.
 2. **Decide.** Look up the account. Fill a missing fact from one a person accepted, or from the data provider, never over a CRM value. Check do-not-contact, disqualifiers, freshness, score, play and contact (`fit/policy.ts`, `fit/score.ts`). Ask the marketing tool whether the chosen contact has unsubscribed. If so, mark that contact and decide again until someone is reachable or nobody is left. No model has run yet.
 3. **Draft.** A template or Claude writes paragraphs, each citing evidence ids (`draft.ts`, `agents.ts` and `model.ts` in `drafting/`). The evidence list is built once, by code, and stored with the draft.
 4. **Check.** Code checks numbers, claims, sources, length, banned phrases, links and hidden characters, and what the play says every email must cite. With a model writer, a second model call looks for facts the evidence does not support. It can object but cannot approve. It runs only on a draft that already passed the code checks, so a bad draft costs one call and not two.
 5. **Ask.** The draft waits on the approval page (`screens/web.ts`), highest priority first. Priority is the score multiplied by the weight of the signal rule.
-6. **Approve.** `issueApproval` ties a named person to a hash of the exact text, the target and the rules version.
-7. **Write.** `execute` reads the CRM again, repeats every check, spends the approval and writes. In the engine, it is the only function that writes.
+6. **Approve.** `issueApproval` in `workflow/approval.ts` ties a named person to a hash of the exact text, the target and the rules version.
+7. **Write.** `execute` in `workflow/execute.ts` reads the CRM again, repeats every check, spends the approval and writes. In the engine, it is the only function that writes.
 8. **Remember.** Each step adds an event. `gtm explain` reads them back. `gtm explain --technical` adds the codes, hashes, approvals and write markers.
+
+## Inside the workflow
+
+`workflow/` runs the main path. This page calls the folder "the engine". Each file has one job, and none of them import each other in a circle.
+
+```mermaid
+flowchart LR
+    run[run: signal in, draft out] --> pause
+    run --> facts
+    run --> repeats
+    approval[approval: a person decides] --> gate
+    approval --> execute[execute: the CRM write]
+    execute --> gate
+    execute --> repeats
+    execute --> message
+    gate --> pause
+    gate --> queue
+    gate --> repeats
+    pause --> repeats
+    repeats --> queue
+```
+
+| File | Job | Main functions |
+|---|---|---|
+| `run` | Receive a signal, decide, draft, check, and leave the draft waiting | `runSignal`, `redraft`, `askPermission` |
+| `facts` | Fill what the CRM does not say, from accepted facts and then the data provider | `fillGaps` |
+| `repeats` | Say whether a signal or an account was already worked | `duplicate`, `recentTouch` |
+| `pause` | The pause switch, and the news that arrives while it is on | `setPaused`, `missedWhilePaused` |
+| `queue` | List the drafts waiting for a person, and say when one has expired | `pending`, `draftExpired` |
+| `gate` | Ask what must hold before anyone can decide, and record a refusal | `decidable`, `refuse` |
+| `approval` | A person's decision: approve, reject or edit | `issueApproval`, `approve`, `reject`, `edit` |
+| `execute` | Check everything again, write to the CRM, and look for a lost write | `execute`, `resolve` |
+| `message` | The wording a person and the CRM task see | `bodyText`, `afterEmail` |
+| `story` | Read a run back from the history | `explain`, `explainTechnical` |
+| `store` | The history in SQLite | `Store`, `hash` |
+| `kit` | What every file above is handed: rules, history, CRM, writer and clock | `openKit` |
+
+The diagram leaves out `kit` and `store`, which nearly every file uses, and `story`, which uses only those two.
+
+The split follows who may act. Deciding (`approval`) and writing (`execute`) are separate files, so a test can hold that `approval` never touches a CRM and that `execute` is reached only through it. `gate` is separate because approving, rejecting, editing and writing must all ask the same questions. Everything arrives through `kit`, so a test can swap in a CRM held in memory, a fixed clock or a broken writer.
 
 ## Run states
 
@@ -231,7 +271,11 @@ The approval and the draft carry the same content hash, and the approval and the
 | `screens/ui/*` | Draw the pages | Change anything |
 | `model` | The only file that talks to a model | Offer it a tool or a credential |
 | `agents` | The only file that asks a model anything. Holds each call to its charter | Hand an agent a key its charter does not list, or more text than it allows |
-| `engine` | The path above | Write without a spent approval |
+| `run` | Take a signal to a checked draft | Approve a draft or write to a CRM |
+| `approval` | Record a person's decision | Touch a CRM |
+| `execute` | Write what was approved, once | Write without a spent approval, or repeat an uncertain write |
+| `gate`, `queue`, `repeats`, `pause`, `facts` | Answer the engine's questions | Write to a CRM |
+| `message`, `story` | Word a draft, tell the story of a run | Change anything |
 | `crm/*` | Read records, create a task or note. HubSpot, Salesforce, or a file for the samples | Update, delete or send |
 | `store` | SQLite | Change an event |
 | `cli`, `web`, `mcp`, `guided` | Pass requests to the engine | Decide anything |
@@ -419,13 +463,15 @@ Files are read again for each decision, so a change takes effect at once. Unknow
 | Boundary tests | Who may call what, read from the source | `pnpm check` |
 | Charter tests | This customer's own rules, end to end, on a CRM held in memory | `pnpm gtm eval <customer>` |
 | Coverage | Every confirmed permission, limit, disqualifier, signal and play, and every critical error, has a passing test | `pnpm gtm eval <customer> --coverage` |
-| Guard removal | Each safety check in `policy`, `draft` and `engine` is switched off in turn, and a charter test must notice | `pnpm sabotage` |
+| Guard removal | Each safety check in `policy`, `draft` and `workflow/` is switched off in turn, and a charter test must notice | `pnpm sabotage` |
 | Agent cases | Each agent against a real model, graded by code | `pnpm gtm agents eval <agent>` |
 | Browser checks | Every page at two sizes, accessibility, and scripts off | `pnpm ui-check` |
 
 The boundary tests hold these lines, among others:
 
-- `crm.write` is called once in the engine and once in `verify`, and nowhere else.
+- `crm.write` is called once in `execute` and once in `verify`, and nowhere else.
+- `execute` is imported only by `approval`, and by the charter tests that prove it refuses.
+- `approval` never touches a CRM. `queue`, `message` and `story` change nothing.
 - One file talks to a model, and one file asks it anything.
 - Four files make web requests: HubSpot, Salesforce, Apollo and job boards.
 - `policy` and `score` import only `rules` and `score`.
@@ -442,7 +488,7 @@ A test that loops over a folder fails if it finds no files, so moving code canno
 |---|---|---|
 | Change who a customer sells to | Their YAML | Needs a named person. Waiting drafts become void |
 | Add a customer | `gtm init`, then the YAML | No code |
-| Add a safety check | `policy`, `draft` or `engine`, on one line: `if (condition) return ...` | `pnpm sabotage` finds it and fails if no charter test covers it |
+| Add a safety check | `policy`, `draft` or a file in `workflow/`, on one line: `if (condition) return ...` | `pnpm sabotage` finds it and fails if no charter test covers it |
 | Add a CRM | A class in `crm/` that fits the `Crm` interface, `connectCrm`, and the schema in `rules` | It must mark failures certain or uncertain, and find a write by its marker |
 | Add a news source | A reader in `news/sources/` | It may only read. The boundary test lists every file allowed to make web requests |
 | Add an agent | A charter, its cases, and an output schema in `agents` | Its charter cannot list a tool |

@@ -2,7 +2,8 @@
 // Every edit below was once answered "Edit saved and checked". Each goes through the real edit path.
 import { describe, expect, it } from 'vitest';
 import { checkDraft, evidenceFor, quantities, templateWriter, type Brief } from '../../src/drafting/draft.ts';
-import { edit, runSignal } from '../../src/workflow/engine.ts';
+import { edit } from '../../src/workflow/approval.ts';
+import { runSignal } from '../../src/workflow/run.ts';
 import { loadCustomer } from '../../src/fit/rules.ts';
 import { kitFor, REPO } from '../helpers.ts';
 

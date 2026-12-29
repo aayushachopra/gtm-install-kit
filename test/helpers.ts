@@ -2,7 +2,7 @@ import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { afterAll } from 'vitest';
 import { join, resolve } from 'node:path';
-import { openKit, type Kit } from '../src/workflow/engine.ts';
+import { openKit, type Kit } from '../src/workflow/kit.ts';
 import { sampleSignals, type Signal } from '../src/fit/rules.ts';
 
 export const REPO = resolve(import.meta.dirname, '..');

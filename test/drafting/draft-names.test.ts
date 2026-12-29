@@ -2,7 +2,8 @@
 // Every other name is left in and its number is checked. Everything beside a name is always checked.
 import { describe, expect, it } from 'vitest';
 import { checkDraft, evidenceFor, templateWriter, type Brief } from '../../src/drafting/draft.ts';
-import { edit, runSignal } from '../../src/workflow/engine.ts';
+import { edit } from '../../src/workflow/approval.ts';
+import { runSignal } from '../../src/workflow/run.ts';
 import { runEvals } from '../../src/quality/evals.ts';
 import { kitFor } from '../helpers.ts';
 

@@ -1,6 +1,7 @@
 // What the record shows after the agent has been running: is the team using it, what does it get wrong,
 // and how much still lands on the founder.
-import { REJECT_REASONS, type Kit, type RejectReason } from '../workflow/engine.ts';
+import { REJECT_REASONS, type RejectReason } from '../workflow/approval.ts';
+import type { Kit } from '../workflow/kit.ts';
 import { score } from '../fit/score.ts';
 
 export type PlayRecord = { play: string; unchanged: number; edited: number; rejected: { reason: string; count: number }[]; decided: number; medianHours: number | null };

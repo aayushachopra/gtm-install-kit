@@ -7,7 +7,8 @@ import { join, resolve } from 'node:path';
 import { build } from 'esbuild';
 
 const root = resolve(import.meta.dirname, '..');
-const FILES = ['fit/policy.ts', 'drafting/draft.ts', 'workflow/engine.ts'];
+// Every file in workflow/ is read, so a guard in a new one cannot be missed.
+const FILES = ['fit/policy.ts', 'drafting/draft.ts', ...readdirSync(join(root, 'src/workflow')).sort().map((f) => `workflow/${f}`)];
 const source = Object.fromEntries(FILES.map((f) => [f, readFileSync(join(root, 'src', f), 'utf8')]));
 const CODE = /(?:\b(?:no|blocked|skipped|add)\(|\(\{ code: |\[\{ code: )'([A-Z][A-Z_]{3,})'/g;
 
@@ -15,23 +16,23 @@ const CODE = /(?:\b(?:no|blocked|skipped|add)\(|\(\{ code: |\[\{ code: )'([A-Z][
 const BY_HAND = [
   ['fit/policy.ts', "p.allow === 'never' ? blocked('FORBIDDEN_ACTION'", "false ? blocked('FORBIDDEN_ACTION'", 'a forbidden action is refused'],
   ['fit/policy.ts', "allow: 'never', plain: `The charter does not mention", "allow: 'alone', plain: `The charter does not mention", 'an action the charter never mentions is refused'],
-  ['workflow/engine.ts', "return old ? no(old.code, old.detail) : { run, draft };", 'return { run, draft };', 'an expired draft or old rules'],
-  ['workflow/engine.ts', 'if (stop) return no(stop.code, stop.detail);', '', 'everything is asked again at approval'],
-  ['workflow/engine.ts', "if (unsubscribed) contact.doNotContact = true;", '', 'an unsubscribe between draft and approval'],
-  ['workflow/engine.ts', 'if (repeat) return', 'if (false) return', 'a repeated signal'],
-  ['workflow/engine.ts', 'if (out === null)', 'if (false)', 'marketing cannot say whether someone unsubscribed'],
-  ['workflow/engine.ts', "if (out === false) break;", 'break;', 'someone who unsubscribed in marketing'],
-  ['workflow/engine.ts', 'if (problems.length) return stop(', 'if (false) return stop(', 'a draft that failed its checks'],
-  ['workflow/engine.ts', 'if (touch) return stop(touch);', '', 'an account that was just contacted'],
-  ['workflow/engine.ts', "    stop(blocked('UNEXPECTED', 'an unexpected error stopped the run'), 'failed');", '', 'a bug stops the run'],
-  ['workflow/engine.ts', "\n    return refuse(kit, runId, no('CRM_FAILED', error.message));", '', 'the CRM cannot be read at approval'],
-  ['workflow/engine.ts', "return refuse(kit, runId, no('CRM_FAILED', error.message)); }", '}', 'the CRM is down while looking for a lost write'],
-  ['workflow/engine.ts', "if (!problem) return { ok: true, detail: `Written to the CRM: ${records.join(', ')}`, records };", "return { ok: true, detail: '', records };", 'a CRM problem is reported'],
-  ['workflow/engine.ts', "const next = problem.certain", 'const next = true', 'a lost write is not called safe to repeat'],
-  ['workflow/engine.ts', "return p ? blocked('PAUSED'", "return false ? blocked('PAUSED'", 'the pause'],
-  ['workflow/engine.ts', "return no('CRM_FAILED', `${problem.message}", "return { ok: true, detail: '', records }; no('CRM_FAILED', `${problem.message}", 'a CRM problem is a refusal'],
-  ['workflow/engine.ts', "problem.certain ? 'failed' : 'unknown'", "'failed'", 'a lost write is recorded as unknown'],
-  ['workflow/engine.ts', "kit.store.executions(runId).some((e) => e.status !== 'failed') ? no(", 'false ? no(', 'half of it is already in the CRM'],
+  ['workflow/gate.ts', "return old ? no(old.code, old.detail) : { run, draft };", 'return { run, draft };', 'an expired draft or old rules'],
+  ['workflow/execute.ts', 'if (stop) return no(stop.code, stop.detail);', '', 'everything is asked again at approval'],
+  ['workflow/execute.ts', "if (unsubscribed) contact.doNotContact = true;", '', 'an unsubscribe between draft and approval'],
+  ['workflow/run.ts', 'if (repeat) return', 'if (false) return', 'a repeated signal'],
+  ['workflow/run.ts', 'if (out === null)', 'if (false)', 'marketing cannot say whether someone unsubscribed'],
+  ['workflow/run.ts', "if (out === false) break;", 'break;', 'someone who unsubscribed in marketing'],
+  ['workflow/run.ts', 'if (problems.length) return stop(', 'if (false) return stop(', 'a draft that failed its checks'],
+  ['workflow/run.ts', 'if (touch) return stop(touch);', '', 'an account that was just contacted'],
+  ['workflow/run.ts', "    stop(blocked('UNEXPECTED', 'an unexpected error stopped the run'), 'failed');", '', 'a bug stops the run'],
+  ['workflow/execute.ts', "\n    return refuse(kit, runId, no('CRM_FAILED', error.message));", '', 'the CRM cannot be read at approval'],
+  ['workflow/execute.ts', "return refuse(kit, runId, no('CRM_FAILED', error.message)); }", '}', 'the CRM is down while looking for a lost write'],
+  ['workflow/execute.ts', "if (!problem) return { ok: true, detail: `Written to the CRM: ${records.join(', ')}`, records };", "return { ok: true, detail: '', records };", 'a CRM problem is reported'],
+  ['workflow/execute.ts', "const next = problem.certain", 'const next = true', 'a lost write is not called safe to repeat'],
+  ['workflow/pause.ts', "return p ? blocked('PAUSED'", "return false ? blocked('PAUSED'", 'the pause'],
+  ['workflow/execute.ts', "return no('CRM_FAILED', `${problem.message}", "return { ok: true, detail: '', records }; no('CRM_FAILED', `${problem.message}", 'a CRM problem is a refusal'],
+  ['workflow/execute.ts', "problem.certain ? 'failed' : 'unknown'", "'failed'", 'a lost write is recorded as unknown'],
+  ['workflow/gate.ts', "kit.store.executions(runId).some((e) => e.status !== 'failed') ? no(", 'false ? no(', 'half of it is already in the CRM'],
   ['fit/policy.ts', "if (result.tier === 'research') {\n    const missing = result.reasons.filter((r) => r.result === 'unknown').map((r) => r.plain.toLowerCase());\n    return skipped('NEEDS_RESEARCH'", "if (false) {\n    const missing = [];\n    return skipped('NEEDS_RESEARCH'", 'a fact the CRM does not have'],
   ['drafting/draft.ts', "lines.filter((l) => !l.supported).map((l) => ({ code: 'WEAK_EVIDENCE'", "lines.filter(() => false).map((l) => ({ code: 'WEAK_EVIDENCE'", 'the second check objects'],
   ['drafting/draft.ts', "lines.some((l) => l.line === i + 1) ? []", 'true ? []', 'the second check skipped something'],
@@ -87,9 +88,9 @@ try {
   const results = [];
   const queue = guards.map((g, i) => [g, i]);
   await Promise.all(Array.from({ length: 3 }, async () => { for (let next; (next = queue.shift());) results[next[1]] = await attempt(...next); }));
-  guards.forEach((g, i) => { if (!results[i]) missed++; console.log(`${results[i] ? 'caught' : 'MISSED'}  ${g.file.padEnd(10)} ${(g.code || '-').padEnd(20)} ${g.name}${process.argv.includes('--why') ? `\n        ${results[i]}` : ''}`); });
+  guards.forEach((g, i) => { if (!results[i]) missed++; console.log(`${results[i] ? 'caught' : 'MISSED'}  ${g.file.padEnd(20)} ${(g.code || '-').padEnd(20)} ${g.name}${process.argv.includes('--why') ? `\n        ${results[i]}` : ''}`); });
   // Every refusal in these files has to sit behind a guard this script knows how to switch off.
-  for (const f of FILES) for (const m of source[f].matchAll(CODE)) if (!guards.some((g) => g.file === f && m.index >= g.from && m.index <= g.to)) { console.log(`UNKNOWN ${f.padEnd(10)} ${m[1]}: no guard found for this refusal`); missed++; }
+  for (const f of FILES) for (const m of source[f].matchAll(CODE)) if (!guards.some((g) => g.file === f && m.index >= g.from && m.index <= g.to)) { console.log(`UNKNOWN ${f.padEnd(20)} ${m[1]}: no guard found for this refusal`); missed++; }
   console.log(`\n${guards.length} guards, ${guards.length - results.filter((r) => !r).length} caught`);
 } finally { rmSync(work, { recursive: true, force: true }); }
 if (missed) process.exitCode = 1;

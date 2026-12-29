@@ -3,7 +3,8 @@
 import { loadCriteria, type Criteria } from './criteria.ts';
 import type { Company } from '../crm/types.ts';
 import { evidenceFor, templateWriter } from '../drafting/draft.ts';
-import { pending, type Decision, type Kit } from '../workflow/engine.ts';
+import type { Decision, Kit } from '../workflow/kit.ts';
+import { pending } from '../workflow/queue.ts';
 import { loadCases, sampleCompanies, type Result } from '../quality/evals.ts';
 import { approverNamed, approversListed } from '../fit/policy.ts';
 import type { StageCheck } from './status.ts';
