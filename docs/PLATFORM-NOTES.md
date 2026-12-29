@@ -22,7 +22,7 @@ What the installs taught, and what a hosted platform should take over. Every lin
 ## What the 2027 platform should own
 
 - **Sign-in on the approval page.** Today you pick your name from a list, so it suits one trusted computer. (Every install)
-- **A hosted place to receive signals.** A HubSpot service key cannot receive webhooks, so the kit polls, or a tool such as n8n sends signals in. A cloud tool cannot reach a laptop. (n8n example)
+- **A hosted place to receive signals.** A HubSpot service key cannot receive webhooks, so the kit polls, or another tool sends signals in. A cloud tool cannot reach a laptop. (Signed webhook)
 - **OAuth to the CRM.** One key for each account has to be made and stored by hand. (HubSpot connection)
 - **A shared test library.** The shared charter tests run for every customer, and each install added to them. Misfires from one customer should protect the next, with the names removed. (Misfires 1 to 9)
 - **Hosted history with backups.** The record is one file on one computer. The chain shows edits inside it, not a file that was replaced. (Architecture limits)

@@ -37,7 +37,6 @@
 | 33 | Colors come from the Primer npm package, not Figma | There was no Figma file to take them from. The kit keeps its own green |
 | 35 | `doctor` gained `--connections` | At Stage 1 no rule is confirmed yet, so the full check always failed there |
 | 37 | Install 3's one weak reviewer was scripted | To check that the go-live report shows a missed planted draft. INSTALLS.md says so |
-| 38 | The n8n example was run in n8n itself, with a manual start in place of the schedule | n8n's command line cannot start a scheduled workflow. The signing and sending steps ran unchanged, apart from the port |
 | 39 | Light theme only | A dark theme was the first thing cut |
 | 40 | The screens went to Figma as static HTML in one upload, not as live captures | A live capture needs an outside script in the page, and the page's security policy refuses those |
 | 41 | `gtm verify` can run on one ordinary account, named by id | An unused live account can stand in when there is no test account. A matching id is needed, not a flag, so a wrong key still stops |
@@ -274,5 +273,4 @@ Read on 2026-12-27, before building the part each one covers.
 | [HubSpot communication preferences](https://developers.hubspot.com/docs/api-reference/latest/communication-preferences/status/get-unsubscribed-status) | An empty result means the person has not opted out of everything. The scope is `communication_preferences.read` on the reference page and `subscriptions-status-read` in the guide |
 | [HubSpot remote MCP server](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server) and [developer MCP server](https://developers.hubspot.com/docs/build-with-ai/developer-mcp-server) | The remote one acts as the signed-in user and can create tasks and notes. So it is for the installer, never the agent |
 | [Apollo company enrichment](https://docs.apollo.io/reference/organization-enrichment), [job postings](https://docs.apollo.io/reference/organization-jobs-postings) and [rate limits](https://docs.apollo.io/reference/rate-limits) | One credit for each company, one for each page of postings. Limits depend on the plan and come back in headers |
-| n8n [Crypto](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.crypto), [HTTP Request](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest) and [Schedule Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger) | HMAC needs a Crypto credential. A raw body can be sent exactly as it was signed |
 | Claude Code [plugins](https://code.claude.com/docs/en/plugins-reference) and [skills](https://code.claude.com/docs/en/skills) | `claude plugin validate --strict` is the check to run in CI |

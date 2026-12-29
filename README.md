@@ -85,7 +85,6 @@ One engine (the shared code) runs every customer. Lines of it changed per instal
 - `charters/`: what each agent may read and do, with its tests.
 - [`docs/`](docs/README.md): architecture, engineering and install guides.
 - `demo/`: the script and recorded answers for the guided demo.
-- [`examples/`](examples/n8n/README.md): sending signals in from n8n.
 - `plugin/`: the bundled Claude Code plugin.
 - `scripts/`: the plugin build, guard testing and browser checks.
 

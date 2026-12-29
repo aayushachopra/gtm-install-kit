@@ -15,7 +15,6 @@ Everything the [README](../README.md) leaves out: what was tested and how, the c
 | Apollo | **Verified live on 2026-12-28** by `gtm verify --source apollo`: one company lookup, which cost 1 credit and returned 1 mapped fact. Its job postings call has contract tests against the documented API |
 | Job boards: Greenhouse, Lever, Ashby | **Verified live on 2026-12-28** by `gtm verify --source jobs`, which read each vendor's own public board: 23, 10 and 57 postings, every one with a publish date. No key is needed |
 | The four agents, on their own cases | Researcher 17 of 17, reviewer 10 of 10, compiler 8 of 8, writer 10 of 10 cases passed every run. See [Four agents, no tools](#four-agents-no-tools) |
-| n8n example | Run on n8n 2.50.20. The kit accepted the signed signal |
 
 ## The six jobs
 
@@ -25,7 +24,7 @@ Everything the [README](../README.md) leaves out: what was tested and how, the c
 | 2. Rules as code | [A customer's Agent Charter](../customers/larkspur/charter.yaml), and `gtm eval --coverage` |
 | 3. Lead install sessions | `gtm shadow`, `gtm go-live` and `gtm status` |
 | 4. Fix in production | [What broke, and the test that now catches it](../MISFIRES.md) |
-| 5. Build for reuse | [The install skill](../plugin/skills/install-customer/SKILL.md) and an [n8n example](../examples/n8n/README.md) |
+| 5. Build for reuse | [The install skill](../plugin/skills/install-customer/SKILL.md) |
 | 6. The record | [A customer's daily guide](../customers/larkspur/handoff/daily-guide.md) and [acceptance report](../customers/larkspur/handoff/acceptance.md) |
 
 [What each one covers, and how far it is proven](COVERAGE.md).

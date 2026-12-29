@@ -14,7 +14,6 @@
 ## Installing a customer
 
 - [Salesforce setup](SALESFORCE-SETUP.md): the steps a person does once in Salesforce.
-- [Send news from n8n](../examples/n8n/README.md): bring in signals over a signed webhook.
 - [The install skill](../plugin/skills/install-customer/SKILL.md): the instructions Claude Code follows during an install.
 
 What each sample customer was handed at the end:
