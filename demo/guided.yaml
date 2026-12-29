@@ -1,0 +1,16 @@
+# The words and choices for "gtm demo --guided". Each scene shows live output from the engine.
+# Claude's drafts and questions are recorded, so the walkthrough needs no internet and no key.
+first: { customer: fieldnote, signal: F01, approver: Eli Brandt }
+second: { customer: ridgeline, signal: S01 }
+challenge:
+  claim: If it has to run on their own servers, we say no. We tried it once.
+  deals: [L01, L05]
+refused: { action: send_email, signal: F06 }
+captions:
+  challenge: The founder said they tried it once. Their own deals say twice.
+  rules: Every rule shows where it came from. Nothing runs until a person says yes.
+  signal: News comes in. The agent checks the fit, picks a play and writes a draft.
+  stopped: The agent tries to do more than it is allowed. It is stopped.
+  decide: Nothing happens until a person says yes. Your turn.
+  second: A new customer. Same engine, different rules.
+  status: Where this install stands. Nothing counts as done without proof.

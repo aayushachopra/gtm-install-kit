@@ -1,0 +1,17 @@
+# What the agent may do. Anything not listed is not allowed. The owner decides; the agent cannot change this.
+agent: Fieldnote signal agent
+owner: Maya Torres
+permissions:
+  - { id: may-score, action: score_account, allow: alone, plain: The agent may score accounts by itself, sources: [ { decision: Set by Maya Torres at install } ], status: confirmed, confirmed_by: Maya Torres, confirmed_at: 2026-12-27 }
+  - { id: may-draft, action: draft_outreach, allow: alone, plain: The agent may write drafts by itself, sources: [ { decision: Set by Maya Torres at install } ], status: confirmed, confirmed_by: Maya Torres, confirmed_at: 2026-12-27 }
+  - { id: may-create-task, action: create_task, allow: with_approval, plain: A CRM task needs a person's approval, sources: [ { decision: Set by Maya Torres at install } ], status: confirmed, confirmed_by: Maya Torres, confirmed_at: 2026-12-27 }
+  - { id: may-log-note, action: log_note, allow: never, plain: The agent may not add notes, sources: [ { decision: Set by Maya Torres at install } ], status: confirmed, confirmed_by: Maya Torres, confirmed_at: 2026-12-27 }
+  - { id: no-email, action: send_email, allow: never, plain: The agent never sends email, sources: [ { decision: Set by Maya Torres at install } ], status: confirmed, confirmed_by: Maya Torres, confirmed_at: 2026-12-27 }
+limits:
+  - { id: daily-writes, limit: daily_writes, value: 8, plain: At most 8 CRM entries a day, sources: [ { decision: Set by Maya Torres at install } ], status: confirmed, confirmed_by: Maya Torres, confirmed_at: 2026-12-27 }
+  - { id: touch-gap, limit: days_between_touches, value: 21, plain: Leave an account alone for 21 days after contact, sources: [ { decision: Set by Maya Torres at install } ], status: confirmed, confirmed_by: Maya Torres, confirmed_at: 2026-12-27 }
+  - { id: max-words, limit: max_words, value: 90, plain: Emails stay under 90 words, sources: [ { decision: Set by Maya Torres at install } ], status: confirmed, confirmed_by: Maya Torres, confirmed_at: 2026-12-27 }
+  - { id: draft-life, limit: draft_expires_hours, value: 24, plain: A draft expires after 24 hours, sources: [ { decision: Set by Maya Torres at install } ], status: confirmed, confirmed_by: Maya Torres, confirmed_at: 2026-12-27 }
+  - { id: approval-life, limit: approval_expires_minutes, value: 15, plain: An approval must be used within 15 minutes, sources: [ { decision: Set by Maya Torres at install } ], status: confirmed, confirmed_by: Maya Torres, confirmed_at: 2026-12-27 }
+  - { id: never-contact, limit: never_contact_domains, value: [ bluestem.example ], plain: Current customers are left to the account team, sources: [ { decision: Set by Maya Torres at install } ], status: confirmed, confirmed_by: Maya Torres, confirmed_at: 2026-12-27 }
+  - { id: banned-phrases, limit: banned_phrases, value: [ compliant, compliance, guarantee, game changer ], plain: Never promise compliance, sources: [ { quote: I never say we make them compliant } ], status: confirmed, confirmed_by: Maya Torres, confirmed_at: 2026-12-27 }

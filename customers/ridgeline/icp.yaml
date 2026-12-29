@@ -1,0 +1,116 @@
+# Who they should sell to. "gtm compile" fills this in.
+work_at: 70
+criteria:
+  - id: industry
+    plain: Makes or distributes physical goods
+    when:
+      field: industry
+      op: in
+      value:
+        - manufacturing
+        - distribution
+    weight: 30
+    sources:
+      - quote: Manufacturers and distributors get it in the first meeting.
+      - deal: W01
+      - deal: W02
+      - deal: W03
+    status: confirmed
+    confirmed_by: Dana Whitlock
+    confirmed_at: 2026-12-27
+  - id: size
+    plain: 300 to 2,500 employees
+    when:
+      field: employees
+      op: between
+      value:
+        - 300
+        - 2500
+    weight: 20
+    sources:
+      - quote: Under three hundred people they can't afford us, and over twenty-five hundred they already have somebody like us inside.
+      - deal: W01
+      - deal: W02
+      - deal: W03
+    status: confirmed
+    confirmed_by: Dana Whitlock
+    confirmed_at: 2026-12-27
+  - id: small-it-team
+    plain: IT team of 25 or fewer
+    when:
+      field: it_team
+      op: at_most
+      value: 25
+    weight: 20
+    sources:
+      - quote: If the IT team is small, the CIO is relieved to see us.
+      - deal: W01
+      - deal: W02
+      - deal: W03
+    status: confirmed
+    confirmed_by: Dana Whitlock
+    confirmed_at: 2026-12-27
+  - id: southeast
+    plain: Based in the Southeast
+    when:
+      field: state
+      op: in
+      value:
+        - GA
+        - FL
+        - NC
+        - SC
+        - TN
+        - AL
+    weight: 15
+    sources:
+      - quote: We win when we can be on site by Tuesday. That means the Southeast.
+      - deal: W01
+      - deal: W02
+      - deal: W03
+    status: confirmed
+    confirmed_by: Dana Whitlock
+    confirmed_at: 2026-12-27
+  - id: old-core-system
+    plain: Core system is 10 or more years old
+    when:
+      field: core_system_age
+      op: at_least
+      value: 10
+    weight: 15
+    sources:
+      - quote: If their main system is ten years old, they already know they have a problem.
+      - deal: W01
+      - deal: W02
+      - deal: W03
+    status: confirmed
+    confirmed_by: Dana Whitlock
+    confirmed_at: 2026-12-27
+  - id: unspoken-owner-led
+    plain: Owner-led company
+    when:
+      field: owner_led
+      op: is
+      value: true
+    weight: 10
+    sources:
+      - deal: W01
+      - deal: W02
+      - deal: W04
+    status: confirmed
+    confirmed_by: Dana Whitlock
+    confirmed_at: 2026-12-27
+disqualifiers:
+  - id: lowest-price-bid
+    plain: Procurement is running a lowest-price bid
+    when:
+      field: lowest_price_bid
+      op: is
+      value: true
+    sources:
+      - quote: If procurement runs it as a lowest-price bid, I'm out.
+      - deal: L02
+      - deal: L04
+    status: confirmed
+    confirmed_by: Dana Whitlock
+    confirmed_at: 2026-12-27

@@ -1,0 +1,48 @@
+# What to say, and the only results the agent may state.
+claims:
+  - { id: two-order-systems, plain: We moved a Georgia distributor from two order systems to one after an acquisition, sources: [ { deal: W02 } ], status: confirmed, confirmed_by: Dana Whitlock, confirmed_at: 2026-12-27 }
+  - { id: small-team, plain: Most of our clients run IT with 25 people or fewer, sources: [ { decision: "Counted from deals.csv, all 10 wins" } ], status: confirmed, confirmed_by: Dana Whitlock, confirmed_at: 2026-12-27 }
+
+plays:
+  - id: play-new-it-leader
+    plain: New IT leader, first quarter
+    signal: new_it_leader
+    audience: [ CIO, VP of IT, IT Director ]
+    guidance: Congratulate briefly. They want an early win and have a small team. Offer a working session, not a pitch.
+    offers: [ 30-minute working session ]
+    subject: "Your first quarter at {{company}}"
+    message:
+      - say: Hi {{first_name}},
+      - { say: "Congratulations on the new role at {{company}}.", evidence: [ signal ] }
+      - { say: "The first quarter usually means a long list and a short bench. {{claim.small-team}}, so we are used to working next to a small group instead of around it.", evidence: [ "claim:small-team" ] }
+      - say: Would a 30-minute working session on your list be useful? You keep the notes either way.
+      - say: "{{sender}}\n{{customer}}"
+    must_cite: [ signal, claim ]
+    budget_owner: [ CFO, VP Finance ]
+    follow_up:
+      - { day: 4, channel: linkedin, do: Connect and congratulate them in one line }
+      - { day: 10, channel: phone, do: Call and ask what is at the top of their list }
+      - { day: 21, channel: email, do: Offer the working session once more and then stop }
+    sources: [ { deal: W05 } ]
+    status: confirmed
+    confirmed_by: Dana Whitlock
+    confirmed_at: 2026-12-27
+
+  - id: play-acquisition
+    plain: Two of everything after an acquisition
+    signal: acquisition
+    audience: [ CIO, VP of IT, COO ]
+    guidance: They now run two of every system. Name that problem and offer to map it.
+    offers: [ one-page map ]
+    subject: "Two order systems at {{company}}?"
+    message:
+      - say: Hi {{first_name}},
+      - { say: "I read that {{signal}}. That often leaves the operations team keying orders into two places.", evidence: [ signal ] }
+      - { say: "{{claim.two-order-systems}}. The first step was a one-page map of what overlapped.", evidence: [ "claim:two-order-systems" ] }
+      - say: "Would it help to sketch that page together for {{company}}?"
+      - say: "{{sender}}\n{{customer}}"
+    must_cite: [ signal, claim ]
+    sources: [ { deal: W02 } ]
+    status: confirmed
+    confirmed_by: Dana Whitlock
+    confirmed_at: 2026-12-27

@@ -1,0 +1,28 @@
+# Fictional customer. Every company and person in this folder is made up.
+name: Larkspur Finance
+description: Regional accounting firm that runs outsourced finance departments for owner-led businesses.
+stage: Partner-owned, about $9M revenue. The founding partner closes every new client.
+sample: true
+sender: Ruth Amaya
+timezone: America/New_York
+business_hours: { days: [Mon, Tue, Wed, Thu, Fri], start: 8, end: 17 }
+approvers:
+  - { name: Ruth Amaya, role: Founding partner, founder: true }
+  - { name: Colin Frey, role: Client director, founder: false }
+crm:
+  adapter: local
+sources:
+  marketing: sample
+  apollo:
+    adapter: sample
+    daily_credit_cap: 15
+    fields: { industry: industry, employees: estimated_num_employees }   # the name in icp.yaml, then Apollo's name
+    hiring: { signal: hiring_controller, titles: [ controller, finance manager ] }
+  # Public job boards. A person confirmed each board belongs to that account. Asked before Apollo, and free.
+  job_boards:
+    adapter: sample
+    signal: hiring_controller
+    titles: [ controller, finance manager ]
+    boards:
+      cardinalelevator.example: { provider: greenhouse, token: cardinalelevator, name: Cardinal Elevator Service }
+      portageprint.example: { provider: lever, token: portageprint, name: Portage Print }

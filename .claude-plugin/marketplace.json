@@ -1,0 +1,14 @@
+{
+  "name": "gtm-install-kit",
+  "description": "A governed sales agent, installed by interviewing the founder",
+  "owner": {
+    "name": "Aayush Chopra"
+  },
+  "plugins": [
+    {
+      "name": "gtm-install-kit",
+      "source": "./plugin",
+      "description": "Install a governed sales agent for a new customer by interviewing the founder"
+    }
+  ]
+}

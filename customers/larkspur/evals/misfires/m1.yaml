@@ -1,0 +1,64 @@
+# A real run that went wrong, replayed by "gtm eval larkspur". Written by the kit.
+id: m1
+run: e4fb97b245
+status: closed
+what: The email said they were looking for a controller. They were hiring a finance manager.
+by: Colin Frey
+on: 2026-12-27
+cause: controls
+belongs: customer_rules
+expect: BANNED_PHRASE
+signal:
+  id: K02
+  type: hiring_controller
+  domain: wabashcabinet.example
+  detail: Wabash Cabinet is hiring a finance manager
+  source: Job board
+age_days: 5
+company:
+  id: "302"
+  name: Wabash Cabinet
+  domain: wabashcabinet.example
+  doNotContact: false
+  facts:
+    industry: manufacturing
+    employees: 52
+    owner_led: true
+    has_controller: false
+    bank_reporting: false
+    state: IN
+    tax_only: false
+    entities: 2
+  notes: []
+  contacts:
+    - id: 302-1
+      name: Omar Reyes
+      title: President
+      email: withheld@wabashcabinet.example
+      doNotContact: false
+draft:
+  subject: While you look for a controller
+  lines:
+    - say: Hi Omar,
+      evidence: []
+    - say: I saw that Wabash Cabinet is hiring a finance manager. That search can take a while, and the books do not wait.
+      evidence:
+        - signal
+    - say: We stepped in at an Ohio supply company when its bookkeeper retired after 22 years.
+      evidence:
+        - claim:retired-bookkeeper
+    - say: Would a one-page comparison be useful, hiring against handing it over, for Wabash Cabinet?
+      evidence: []
+    - say: |-
+        Ruth Amaya
+        Larkspur Finance
+      evidence: []
+record:
+  status: waiting
+  rules: 542c7b79f382
+  approved_by: []
+  written: []
+fix: The play now says finance help, and the old wording is banned
+closed_by: Colin Frey
+closed_on: 2026-12-27
+caught_as: BANNED_PHRASE

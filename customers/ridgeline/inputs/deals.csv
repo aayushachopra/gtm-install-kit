@@ -1,0 +1,16 @@
+id,company,outcome,industry,employees,it_team,state,core_system_age,lowest_price_bid,owner_led,reason
+W01,Harlan Fasteners,won,manufacturing,640,9,GA,14,false,true,CIO had two people out and a failing ERP
+W02,Piedmont Pallet,won,distribution,420,6,GA,11,false,true,Acquired a competitor and had two order systems
+W03,Coastal Valve,won,manufacturing,1100,18,SC,12,false,false,Audit finding on the old system
+W04,Tarheel Tooling,won,manufacturing,380,5,NC,16,false,true,Vendor ended support
+W05,Gulf Foodservice Supply,won,distribution,1900,24,FL,10,false,true,New CIO wanted a win in the first quarter
+W06,Brightleaf Packaging,won,manufacturing,870,12,NC,13,false,true,Board asked for a plan after an outage
+W07,Magnolia Medical Supply,won,distribution,510,8,AL,,false,true,Referred by Piedmont Pallet
+W08,Cumberland Castings,won,manufacturing,300,4,TN,19,false,true,Owner retiring and system undocumented
+W09,Sandhill Building Products,won,distribution,760,11,GA,6,false,true,Merged two warehouses
+W10,Lowcountry Credit Union,won,financial services,340,7,SC,9,false,true,Managing partner knew the CEO from church
+L01,Vantage Aerostructures,lost,manufacturing,6200,140,TX,8,false,false,In-house team took the work
+L02,Peachtree Schools,lost,education,2100,30,GA,12,true,false,Lowest price won
+L03,Orchard Payments,lost,software,210,35,CA,3,false,false,No real problem to fix
+L04,Delta Freight Partners,lost,distribution,900,14,GA,11,true,false,Lowest price won
+L05,Northfield Clinics,lost,healthcare,1500,60,OH,7,false,false,CIO protected the team

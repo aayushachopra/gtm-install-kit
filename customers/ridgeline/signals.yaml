@@ -1,0 +1,4 @@
+# Which news is worth acting on, and for how long.
+signals:
+  - { id: sig-new-it-leader, type: new_it_leader, plain: They have a new IT leader, freshness_days: 90, weight: 2, sources: [ { deal: W05 } ], status: confirmed, confirmed_by: Dana Whitlock, confirmed_at: 2026-12-27 }
+  - { id: sig-acquisition, type: acquisition, plain: They bought another company, freshness_days: 120, weight: 3, sources: [ { deal: W02 }, { deal: W09 } ], status: confirmed, confirmed_by: Dana Whitlock, confirmed_at: 2026-12-27 }

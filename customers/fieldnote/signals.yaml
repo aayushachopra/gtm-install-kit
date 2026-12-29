@@ -1,0 +1,4 @@
+# Which news is worth acting on, and for how long.
+signals:
+  - { id: sig-hiring, type: hiring_inspectors, plain: They are hiring inspectors, freshness_days: 45, weight: 3, sources: [ { quote: Forty inspectors is where paper falls apart } ], status: confirmed, confirmed_by: Maya Torres, confirmed_at: 2026-12-27 }
+  - { id: sig-new-state, type: new_state, plain: They are expanding into a new state, freshness_days: 90, weight: 2, sources: [ { quote: Crews in more than one state means different forms for each one }, { deal: W04 } ], status: confirmed, confirmed_by: Maya Torres, confirmed_at: 2026-12-27 }

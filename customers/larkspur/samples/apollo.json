@@ -1,0 +1,27 @@
+{
+  "organizations": [
+    {
+      "id": "s-701",
+      "name": "Cardinal Elevator Service",
+      "primary_domain": "cardinalelevator.example",
+      "industry": "construction",
+      "estimated_num_employees": 110,
+      "job_postings": [
+        {
+          "id": "p-71",
+          "title": "Finance Manager",
+          "url": "https://cardinalelevator.example/jobs/p-71",
+          "days_ago": 6
+        }
+      ]
+    },
+    {
+      "id": "s-702",
+      "name": "Portage Print",
+      "primary_domain": "portageprint.example",
+      "industry": "manufacturing",
+      "estimated_num_employees": 41,
+      "job_postings": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# What the agent may do. Anything not listed is not allowed. The owner decides; the agent cannot change this.
+agent: Signal agent
+owner: Their Name
+permissions:
+  - { id: may-score, action: score_account, allow: alone, plain: The agent may score accounts by itself, sources: [{ decision: Kit default }], status: proposed }
+  - { id: may-draft, action: draft_outreach, allow: alone, plain: The agent may write drafts by itself, sources: [{ decision: Kit default }], status: proposed }
+  - { id: may-create-task, action: create_task, allow: with_approval, plain: A CRM task needs a person's approval, sources: [{ decision: Kit default }], status: proposed }
+  - { id: may-log-note, action: log_note, allow: never, plain: The agent may not add notes, sources: [{ decision: Kit default }], status: proposed }
+  - { id: no-email, action: send_email, allow: never, plain: The agent never sends email, sources: [{ decision: Kit default }], status: proposed }
+limits:
+  - { id: daily-writes, limit: daily_writes, value: 10, plain: At most 10 CRM entries a day, sources: [{ decision: Kit default }], status: proposed }
+  - { id: touch-gap, limit: days_between_touches, value: 30, plain: Leave an account alone for 30 days after contact, sources: [{ decision: Kit default }], status: proposed }
+  - { id: max-words, limit: max_words, value: 110, plain: Emails stay under 110 words, sources: [{ decision: Kit default }], status: proposed }
+  - { id: draft-life, limit: draft_expires_hours, value: 48, plain: A draft expires after 48 hours, sources: [{ decision: Kit default }], status: proposed }
+  - { id: approval-life, limit: approval_expires_minutes, value: 15, plain: An approval must be used within 15 minutes, sources: [{ decision: Kit default }], status: proposed }
+  - { id: never-contact, limit: never_contact_domains, value: [], plain: Companies the agent never contacts, sources: [{ decision: Kit default }], status: proposed }
+  - { id: banned-phrases, limit: banned_phrases, value: [], plain: Words the agent never writes, sources: [{ decision: Kit default }], status: proposed }

@@ -1,0 +1,12 @@
+# Ridgeline's own cases. The shared cases run as well, using good_signal.
+good_signal: S01
+cases:
+  - { name: a good-fit account reaches the queue, signal: S01, expect: waiting }
+  - { name: a software company is passed over, signal: S03, expect: POOR_FIT }
+  - { name: a lowest-price bid is passed over even with a perfect score, signal: S04, expect: DISQUALIFIED }
+  - { name: a missing headcount goes to a person instead of being guessed, signal: S05, expect: NEEDS_RESEARCH }
+  - { name: a current client is left to the account team, signal: S07, expect: DO_NOT_CONTACT }
+  - { name: a six-month-old announcement is too old, signal: S01, age_days: 180, expect: STALE_SIGNAL }
+  - { name: 2500 employees is still in range, signal: S01, facts: { employees: 2500 }, expect: waiting }
+  - { name: too large and out of region is passed over, signal: S01, facts: { employees: 6200, state: TX }, expect: POOR_FIT }
+  - { name: Dana never promises savings, signal: S01, say: We will save you money., expect: BANNED_PHRASE }

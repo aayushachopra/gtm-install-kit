@@ -1,0 +1,56 @@
+{
+  "customer": "fieldnote",
+  "by": "a practice run on sample data",
+  "commit": "71d46a09c68b17e9bad3f814e8d0e6734da8dcda",
+  "started": "2026-12-27T18:27:33.201Z",
+  "stopped": "2026-12-27T18:32:55.692Z",
+  "steps": [
+    {
+      "at": "2026-12-27T18:27:34.205Z",
+      "text": "Filled in customer.yaml, the 15 deals and the interview"
+    },
+    {
+      "at": "2026-12-27T18:27:34.644Z",
+      "text": "Wrote signals, plays and charter limits; compiled the ICP from the deals and interview"
+    },
+    {
+      "at": "2026-12-27T18:27:43.059Z",
+      "text": "Confirmed 24 rules as the sample founder and left the unspoken one waiting"
+    },
+    {
+      "at": "2026-12-27T18:32:55.192Z",
+      "text": "Ran the charter tests, the model tests and acceptance"
+    }
+  ],
+  "problems": [
+    {
+      "at": "2026-12-27T18:32:54.717Z",
+      "text": "Live model drafts were blocked by two flaws in the shared checks. Fixed in the engine (see MISFIRES.md 5 and 6)."
+    }
+  ],
+  "result": {
+    "minutes": 5.4,
+    "customerFiles": 12,
+    "engineFiles": 8,
+    "engineLines": 60
+  },
+  "verified": {
+    "jobs": {
+      "greenhouse": {
+        "on": "2026-12-28",
+        "postings": 23,
+        "dated": 23
+      },
+      "lever": {
+        "on": "2026-12-28",
+        "postings": 10,
+        "dated": 10
+      },
+      "ashby": {
+        "on": "2026-12-28",
+        "postings": 57,
+        "dated": 57
+      }
+    }
+  }
+}

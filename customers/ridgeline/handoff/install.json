@@ -1,0 +1,37 @@
+{
+  "customer": "ridgeline",
+  "by": "a practice run on sample data",
+  "commit": "961d8521116eac45afedbf54a020f621689aecb1",
+  "started": "2026-12-27T18:32:56.638Z",
+  "stopped": "2026-12-27T18:34:18.595Z",
+  "steps": [
+    {
+      "at": "2026-12-27T18:32:57.133Z",
+      "text": "Filled in customer.yaml, the 15 deals and the interview"
+    },
+    {
+      "at": "2026-12-27T18:32:58.344Z",
+      "text": "Wrote signals, plays and charter limits; compiled the ICP from the deals and interview"
+    },
+    {
+      "at": "2026-12-27T18:32:59.707Z",
+      "text": "Confirmed every rule as the sample managing partner, including the unspoken one"
+    },
+    {
+      "at": "2026-12-27T18:34:18.094Z",
+      "text": "Ran the charter tests, the model tests and acceptance"
+    }
+  ],
+  "problems": [
+    {
+      "at": "2026-12-27T18:33:43.061Z",
+      "text": "The play was named \"first 90 days\", so the model repeated a number nobody had approved and its drafts were blocked. Renamed the play in plays.yaml."
+    }
+  ],
+  "result": {
+    "minutes": 1.4,
+    "customerFiles": 12,
+    "engineFiles": 0,
+    "engineLines": 0
+  }
+}

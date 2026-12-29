@@ -1,0 +1,16 @@
+# Proposed rules, taken from inputs/interview.md. The kit checks every quote and counts the deals itself.
+criteria:
+  - { id: size, plain: 20 to 200 employees, weight: 30, when: { field: employees, op: between, values: [20, 200] }, quote: "Twenty people to two hundred." }
+  - { id: no-controller, plain: No controller on staff, weight: 25, when: { field: has_controller, op: is, values: [false] }, quote: "If they already have a controller, I'm asking someone to buy their own replacement." }
+  - { id: owner-in-room, plain: The owner runs the company, weight: 20, when: { field: owner_led, op: is, values: [true] }, quote: "I want the owner in the room." }
+  - { id: bank-reporting, plain: A bank wants numbers every month, weight: 15, when: { field: bank_reporting, op: is, values: [true] }, quote: "When a bank wants numbers every month, the owner stops arguing about price." }
+  - { id: days-drive, plain: "In Ohio, Indiana, Kentucky or Michigan", weight: 10, when: { field: state, op: in, values: [OH, IN, KY, MI] }, quote: "We do our best work within a day's drive, so Ohio, Indiana, Kentucky and Michigan." }
+disqualifiers:
+  - { id: tax-only, plain: They only want a tax return, when: { field: tax_only, op: is, values: [true] }, quote: "If all they want is a tax return, I send them to a friend." }
+  - { id: restaurants, plain: They run restaurants, when: { field: industry, op: is, values: [restaurants] }, quote: "And I don't take restaurants." }
+banned_phrases:
+  - { phrase: cut your taxes, quote: "Never tell anyone we will cut their taxes." }
+asks:
+  - You said you don't take restaurants, but Fairlane Restaurants is one of your wins. Is the rule really about small ones, or was Fairlane a mistake?
+  - Bluegrass Freight already had a controller and still signed. Would you take a call from a controller who asks for help?
+  - You never said how many separate companies an owner should have. Does it matter to you?

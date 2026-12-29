@@ -1,0 +1,42 @@
+{
+  "organizations": [
+    {
+      "id": "s-501",
+      "name": "Catawba Fasteners",
+      "primary_domain": "catawbafasteners.example",
+      "industry": "manufacturing",
+      "estimated_num_employees": 640,
+      "job_postings": [
+        {
+          "id": "p-1",
+          "title": "VP of IT",
+          "url": "https://catawbafasteners.example/jobs/p-1",
+          "days_ago": 5
+        }
+      ]
+    },
+    {
+      "id": "s-502",
+      "name": "Etowah Tool Supply",
+      "primary_domain": "etowahtool.example",
+      "industry": "distribution",
+      "estimated_num_employees": 380,
+      "job_postings": [
+        {
+          "id": "p-2",
+          "title": "IT Director",
+          "url": "https://etowahtool.example/jobs/p-2",
+          "days_ago": 9
+        }
+      ]
+    },
+    {
+      "id": "s-503",
+      "name": "Lanier Packaging",
+      "primary_domain": "lanierpackaging.example",
+      "industry": "manufacturing",
+      "estimated_num_employees": 610,
+      "job_postings": []
+    }
+  ]
+}

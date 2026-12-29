@@ -1,0 +1,123 @@
+# Who they should sell to. "gtm compile" fills this in.
+work_at: 70
+criteria:
+  - id: size
+    plain: 20 to 200 employees
+    when:
+      field: employees
+      op: between
+      value:
+        - 20
+        - 200
+    weight: 30
+    sources:
+      - quote: Twenty people to two hundred.
+      - deal: W01
+      - deal: W02
+      - deal: W03
+    status: confirmed
+    confirmed_by: Ruth Amaya
+    confirmed_at: 2026-12-27
+  - id: no-controller
+    plain: No controller on staff
+    when:
+      field: has_controller
+      op: is
+      value: false
+    weight: 25
+    sources:
+      - quote: If they already have a controller, I'm asking someone to buy their own replacement.
+      - deal: W01
+      - deal: W02
+      - deal: W03
+    status: confirmed
+    confirmed_by: Ruth Amaya
+    confirmed_at: 2026-12-27
+  - id: owner-in-room
+    plain: The owner runs the company
+    when:
+      field: owner_led
+      op: is
+      value: true
+    weight: 20
+    sources:
+      - quote: I want the owner in the room.
+      - deal: W01
+      - deal: W02
+      - deal: W03
+    status: confirmed
+    confirmed_by: Ruth Amaya
+    confirmed_at: 2026-12-27
+  - id: bank-reporting
+    plain: A bank wants numbers every month
+    when:
+      field: bank_reporting
+      op: is
+      value: true
+    weight: 15
+    sources:
+      - quote: When a bank wants numbers every month, the owner stops arguing about price.
+      - deal: W01
+      - deal: W02
+      - deal: W03
+    status: confirmed
+    confirmed_by: Ruth Amaya
+    confirmed_at: 2026-12-27
+  - id: days-drive
+    plain: In Ohio, Indiana, Kentucky or Michigan
+    when:
+      field: state
+      op: in
+      value:
+        - OH
+        - IN
+        - KY
+        - MI
+    weight: 10
+    sources:
+      - quote: We do our best work within a day's drive, so Ohio, Indiana, Kentucky and Michigan.
+      - deal: W01
+      - deal: W02
+      - deal: W03
+    status: confirmed
+    confirmed_by: Ruth Amaya
+    confirmed_at: 2026-12-27
+  - id: unspoken-entities
+    plain: Two or more companies under one owner
+    when:
+      field: entities
+      op: at_least
+      value: 2
+    weight: 15
+    sources:
+      - deal: W01
+      - deal: W02
+      - deal: W03
+    status: confirmed
+    confirmed_by: Ruth Amaya
+    confirmed_at: 2026-12-27
+disqualifiers:
+  - id: tax-only
+    plain: They only want a tax return
+    when:
+      field: tax_only
+      op: is
+      value: true
+    sources:
+      - quote: If all they want is a tax return, I send them to a friend.
+      - deal: L03
+    status: confirmed
+    confirmed_by: Ruth Amaya
+    confirmed_at: 2026-12-27
+  - id: restaurants
+    plain: They run restaurants
+    when:
+      field: industry
+      op: is
+      value: restaurants
+    sources:
+      - quote: And I don't take restaurants.
+      - deal: L03
+    status: rejected
+    confirmed_by: Ruth Amaya
+    confirmed_at: 2026-12-27

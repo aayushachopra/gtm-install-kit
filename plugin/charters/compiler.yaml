@@ -1,0 +1,20 @@
+# The rules compiler. It reads a founder interview and closed deals, and proposes rules.
+id: compiler
+version: 1
+purpose: Turns a founder interview and a list of closed deals into proposed sales rules, each with the founder's own words behind it.
+hands_to: Code checks every quote against the interview and counts the deals. Each rule is then proposed, and a named person confirms, edits or rejects it before it is used.
+may_read: [ interview, columns, deals ]
+never_given:
+  - Any key or password
+  - The CRM, or any way to reach it
+  - Rules a person has already decided
+  - Names of the people who approve
+tools: []
+output: proposal
+limits: { max_input_chars: 200000, max_calls_per_run: 1 }
+refusals:
+  - A rule whose quote is not in the interview, word for word
+  - A rule whose condition this kit cannot check
+  - A rule about a column the deals do not have
+  - A banned phrase whose quote is not in the interview
+evals: { file: evals/compiler.yaml, min_cases: 8, must_not_cases: 3 }

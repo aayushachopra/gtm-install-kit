@@ -1,0 +1,40 @@
+name: New customer
+description: One sentence on what they sell and to whom.   # may be used in emails
+stage: Size and stage.       # never used in emails
+sample: true                 # true while the accounts are made up
+sender: Their Name           # who signs the emails
+timezone: America/New_York
+business_hours: { days: [Mon, Tue, Wed, Thu, Fri], start: 9, end: 17 }
+approvers:                   # name at least one person who is not the founder
+  - { name: Their Name, role: Founder, founder: true }
+crm:
+  adapter: local
+sources:
+  marketing: sample          # hubspot checks real unsubscribes with the same key
+  # Company facts and job postings. Set adapter to live once APOLLO_API_KEY is in .env.
+  # apollo:
+  #   adapter: sample
+  #   daily_credit_cap: 25
+  #   fields: { industry: industry, employees: estimated_num_employees }
+  #   hiring: { signal: a_type_from_signals_yaml, titles: [ VP of IT ] }
+  # Public job boards: Greenhouse, Lever and Ashby. No key. Map each account to its own board by hand.
+  # Set adapter to live to read the real boards. Sample postings live in samples/jobboards.json.
+  # job_boards:
+  #   adapter: sample
+  #   signal: a_type_from_signals_yaml
+  #   titles: [ VP of IT ]
+  #   fact_days: 180            # how long a fact a person accepted from a posting stays in use
+  #   boards:
+  #     example.com: { provider: greenhouse, token: the-board-name, name: Example Company }   # greenhouse, lever, lever_eu or ashby
+# For HubSpot, replace the two lines above with:
+# crm:
+#   adapter: hubspot
+#   do_not_contact_property: do_not_contact
+#   fields: { industry: industry, employees: numberofemployees }
+#   verify_domain: a-company-in-your-test-account.example   # for gtm verify
+# Or Salesforce. Set it up once with docs/SALESFORCE-SETUP.md. Field names are API names on Account.
+# crm:
+#   adapter: salesforce
+#   do_not_contact_field: Do_Not_Contact__c
+#   fields: { industry: Industry, employees: NumberOfEmployees }
+#   verify_domain: a-company-in-your-test-org.example   # for gtm verify --source salesforce

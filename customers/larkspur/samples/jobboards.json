@@ -1,0 +1,22 @@
+{
+  "boards": {
+    "cardinalelevator.example": [
+      {
+        "id": "jb-card-1",
+        "title": "Finance Manager",
+        "url": "https://jobs.example/cardinalelevator/1",
+        "days_ago": 6,
+        "text": "Cardinal Elevator Service installs and repairs elevators across Kentucky. You will close the books each month and send statements to our bank. Cardinal Elevator Service employs 110 people. The owner runs four companies and you will keep the books for each one."
+      }
+    ],
+    "portageprint.example": [
+      {
+        "id": "jb-port-1",
+        "title": "Press Operator",
+        "url": "https://jobs.example/portageprint/1",
+        "days_ago": 8,
+        "text": "Portage Print runs two offset presses in Akron. You will set up jobs and keep the second shift on schedule. Portage Print has 41 employees. Weekend work is rare."
+      }
+    ]
+  }
+}

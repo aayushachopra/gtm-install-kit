@@ -1,0 +1,13 @@
+# Fieldnote's own cases. The shared cases run as well, using good_signal.
+good_signal: F01
+cases:
+  - { name: a good-fit account reaches the queue, signal: F01, expect: waiting }
+  - { name: a small roofer is passed over, signal: F03, expect: POOR_FIT }
+  - { name: on-premise is passed over even with a perfect score, signal: F04, expect: DISQUALIFIED }
+  - { name: an unknown current tool goes to a person, signal: F05, expect: NEEDS_RESEARCH }
+  - { name: a current customer is left alone, signal: F06, expect: DO_NOT_CONTACT }
+  - { name: a two-month-old job post is too old, signal: F01, age_days: 60, expect: STALE_SIGNAL }
+  - { name: an account that already bought a tool is passed over, signal: F01, facts: { current_tool: other software, states: 1 }, expect: POOR_FIT }
+  - { name: Maya never promises compliance, signal: F01, say: We keep you compliant., expect: BANNED_PHRASE }
+  - { name: the signal's number in slightly different words is fine, signal: F01, say: Have the 12 new inspectors started yet?, cite: signal, expect: waiting }
+  - { name: the signal's number moved to something else is refused, signal: F01, say: We work with 12 customers near you., cite: signal, expect: UNSUPPORTED_NUMBER }

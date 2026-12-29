@@ -1,0 +1,31 @@
+{
+  "boards": {
+    "catawbafasteners.example": [
+      {
+        "id": "jb-cat-1",
+        "title": "VP of IT",
+        "url": "https://jobs.example/catawbafasteners/1",
+        "days_ago": 5,
+        "text": "Catawba Fasteners makes bolts and anchors for truck builders. You will lead technology for the whole company and report to the owner. Catawba Fasteners employs 480 people at two plants in North Carolina. The order system is 14 years old and due for replacement."
+      }
+    ],
+    "etowahtool.example": [
+      {
+        "id": "jb-eto-1",
+        "title": "IT Director",
+        "url": "https://jobs.example/etowahtool/1",
+        "days_ago": 9,
+        "text": "Etowah Tool Supply distributes hand tools to hardware stores across Georgia. You will run a team of five and own the warehouse system. The company has 380 employees. On-site work in Cartersville is expected four days a week."
+      }
+    ],
+    "palmettoparts.example": [
+      {
+        "id": "jb-pal-1",
+        "title": "Systems Analyst",
+        "url": "https://jobs.example/palmettoparts/1",
+        "days_ago": 12,
+        "text": "Palmetto Parts distributes truck parts from three warehouses in South Carolina. Palmetto Parts has 640 employees. You will join an IT team of 8 people and support the order desk. The merger last month means two order systems to keep running for now."
+      }
+    ]
+  }
+}

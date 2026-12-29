@@ -1,0 +1,48 @@
+# What to say, and the only results the agent may state.
+claims:
+  - { id: report-time, plain: Bluestem Environmental used to spend two days typing up each report, sources: [ { deal: W03 } ], status: confirmed, confirmed_by: Maya Torres, confirmed_at: 2026-12-27 }
+  - { id: state-forms, plain: "Granite Elevator Inspection runs crews in 5 states, each with its own form", sources: [ { deal: W04 } ], status: confirmed, confirmed_by: Maya Torres, confirmed_at: 2026-12-27 }
+
+plays:
+  - id: play-hiring
+    plain: Hiring field inspectors
+    signal: hiring_inspectors
+    audience: [ Field Operations, Operations Manager, COO ]
+    guidance: Growth in crews means growth in paperwork. Ask how reports get from the truck to the client.
+    offers: [ 15 minutes ]
+    subject: More inspectors, more paperwork?
+    message:
+      - say: Hi {{first_name}},
+      - { say: "I noticed that {{signal}}.", evidence: [ signal ] }
+      - { say: "New crews usually mean more evenings typing up reports. {{claim.report-time}}. How do reports get from the truck to the client at {{company}} today?", evidence: [ "claim:report-time" ] }
+      - say: If it is still by hand, I can show you another way in 15 minutes.
+      - say: "{{sender}}\n{{customer}}"
+    # The news only. A draft may open with the news and a question, and bring in a claim later.
+    must_cite: [ signal ]
+    budget_owner: [ CFO, VP Finance ]
+    follow_up:
+      - { day: 3, channel: phone, do: Call and ask how reports reach the client today }
+      - { day: 7, channel: linkedin, do: Connect with a one-line note about the hiring news }
+      - { day: 14, channel: email, do: Send the sample report if they asked to see one }
+    sources: [ { quote: They're on paper or spreadsheets } ]
+    status: confirmed
+    confirmed_by: Maya Torres
+    confirmed_at: 2026-12-27
+
+  - id: play-new-state
+    plain: Expanding into a new state
+    signal: new_state
+    audience: [ Field Operations, COO ]
+    guidance: A new state means a new form. Offer to set up theirs so they can see it.
+    offers: []
+    subject: A new state and a new form
+    message:
+      - say: Hi {{first_name}},
+      - { say: "I saw that {{signal}}. That usually means another inspection form.", evidence: [ signal ] }
+      - { say: "{{claim.state-forms}}. If you send me the new one blank, I will set it up so your crew can try it.", evidence: [ "claim:state-forms" ] }
+      - say: "{{sender}}\n{{customer}}"
+    must_cite: [ signal, claim ]
+    sources: [ { quote: That's when they call us back } ]
+    status: confirmed
+    confirmed_by: Maya Torres
+    confirmed_at: 2026-12-27

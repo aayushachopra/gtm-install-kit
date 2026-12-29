@@ -1,0 +1,16 @@
+id,company,outcome,industry,employees,owner_led,has_controller,bank_reporting,state,tax_only,entities,reason
+W01,Brandt Machine Works,won,manufacturing,85,true,false,true,OH,false,3,Bank asked for monthly statements after a loan
+W02,Hollis Plumbing Supply,won,distribution,60,true,false,true,OH,false,2,Bookkeeper retired after 22 years
+W03,Tri-River Electric,won,construction,140,true,false,true,IN,false,4,Lender wanted job costing every month
+W04,Kestrel Veterinary Group,won,healthcare,95,true,false,false,OH,false,5,Bought two clinics and could not combine the books
+W05,Maple City Millwork,won,manufacturing,48,true,false,true,MI,false,2,Controller quit in the busy season
+W06,Fairlane Restaurants,won,restaurants,190,true,false,true,MI,false,6,Six locations and one bookkeeper
+W07,Orchard Hill Dental,won,healthcare,38,true,false,,KY,false,2,Referred by Kestrel
+W08,Bluegrass Freight,won,logistics,120,true,true,true,KY,false,3,Controller asked for help before an audit
+W09,Pinnacle Roofing Supply,won,distribution,72,true,false,true,IN,false,2,Owner wanted a weekend back
+W10,Stanton Signs,won,manufacturing,26,true,false,true,OH,false,2,New equipment loan
+L01,Corbel Architects,lost,professional services,45,false,false,false,OH,false,1,Partners could not agree
+L02,Midwest Pallet Exchange,lost,distribution,310,true,true,true,IN,false,1,Controller blocked it
+L03,Juniper Bakehouse,lost,restaurants,34,true,false,false,OH,true,1,Only wanted a tax return
+L04,Civic Arts League,lost,nonprofit,29,false,false,false,MI,false,1,Board tabled it
+L05,Tallgrass Software,lost,software,75,false,true,false,IL,false,1,Hired in house

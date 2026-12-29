@@ -1,0 +1,29 @@
+# Fictional customer. Every company and person in this folder is made up.
+name: Fieldnote
+description: Inspection software for companies with crews in the field.
+stage: Series A, about $5M ARR. The founder is in most deals.
+sample: true
+sender: Maya Torres
+timezone: America/Denver
+business_hours: { days: [Mon, Tue, Wed, Thu, Fri], start: 8, end: 17 }
+approvers:
+  - { name: Maya Torres, role: Founder, founder: true }
+  - { name: Eli Brandt, role: First sales hire, founder: false }
+crm:
+  adapter: local
+sources:
+  marketing: sample
+  apollo:
+    adapter: sample
+    daily_credit_cap: 25
+    fields: { sector: industry }          # the name in icp.yaml, then Apollo's name
+    hiring: { signal: hiring_inspectors, titles: [ inspector, field technician ] }
+  # Public job boards. A person confirmed each board belongs to that account. Asked before Apollo, and free.
+  job_boards:
+    adapter: sample
+    signal: hiring_inspectors
+    titles: [ inspector, field technician ]
+    boards:
+      larkspurenv.example: { provider: greenhouse, token: larkspurenv, name: Larkspur Environmental }
+      ironbridgetesting.example: { provider: lever, token: ironbridgetesting, name: Ironbridge Testing }
+      rivertest.example: { provider: ashby, token: rivertest, name: River Test Labs }

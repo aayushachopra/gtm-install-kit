@@ -1,0 +1,9 @@
+# Made-up buying signals. In a real install these come from the customer's data provider.
+- { id: S01, type: new_it_leader, domain: blueridgebearings.example, detail: Blue Ridge Bearings named Priya Nair as CIO, source: Press release, days_ago: 12 }
+- { id: S02, type: acquisition, domain: savannahsupply.example, detail: Savannah Supply bought Tybee Marine Parts, source: Trade press, days_ago: 30 }
+- { id: S03, type: new_it_leader, domain: summitcloud.example, detail: Summit Cloud hired a VP of IT, source: LinkedIn, days_ago: 5 }
+- { id: S04, type: acquisition, domain: chattahoocheesteel.example, detail: Chattahoochee Steel acquired a plant in Macon, source: Local news, days_ago: 20 }
+- { id: S05, type: acquisition, domain: palmettoparts.example, detail: Palmetto Parts merged with a competitor, source: Trade press, days_ago: 9 }
+- { id: S06, type: new_it_leader, domain: ashevilleglass.example, detail: Asheville Glass named a new IT Director, source: LinkedIn, days_ago: 15 }
+- { id: S07, type: acquisition, domain: piedmontpallet.example, detail: Piedmont Pallet opened talks to buy a rival, source: Trade press, days_ago: 3 }
+- { id: S08, type: new_it_leader, domain: savannahsupply.example, detail: Savannah Supply is hiring a VP of IT, source: Job board, days_ago: 4 }

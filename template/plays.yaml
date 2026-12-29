@@ -1,0 +1,10 @@
+# What to say, and the only results the agent may state.
+claims: []
+plays: []
+# A play may also carry a sales method. All three are optional, and people write them.
+#   must_cite: [ signal, claim ]      # every email must point at the news (why now) and an approved claim (why us).
+#                                     # Add crm to require a fact about the account (why they should care).
+#   budget_owner: [ CFO, VP Finance ] # titles to look for. Shown to the approver. The draft still goes to the audience.
+#   follow_up:                        # what the seller does next. Shown on the approval page and written into the task.
+#     - { day: 3, channel: phone, do: Call and ask how the work is done today }
+#     - { day: 7, channel: linkedin, do: Connect with a one-line note }

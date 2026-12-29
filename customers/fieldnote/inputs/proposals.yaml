@@ -1,0 +1,16 @@
+# Proposed rules, taken from inputs/interview.md. The kit checks every quote and counts the deals itself.
+# Use "gtm compile fieldnote --writer claude-code" to have the model read the interview again.
+criteria:
+  - { id: regulated-work, plain: A regulator reads their inspection reports, weight: 20, when: { field: sector, op: in, values: [environmental, utilities, safety inspection] }, quote: "If a regulator reads their reports, they feel the pain every single week." }
+  - { id: crew-size, plain: 40 to 500 inspectors, weight: 20, when: { field: inspectors, op: between, values: [40, 500] }, quote: "Forty inspectors is where paper falls apart. Past five hundred they want a year of security review." }
+  - { id: no-tool-yet, plain: Still on paper or spreadsheets, weight: 25, when: { field: current_tool, op: in, values: [paper, spreadsheets] }, quote: "If they already bought a tool, I'm selling a migration, and I lose those." }
+  - { id: field-ops-lead, plain: Someone's job is field operations, weight: 25, when: { field: has_field_ops_lead, op: is, values: [true] }, quote: "Without that person nobody rolls it out." }
+  - { id: many-states, plain: Crews in two or more states, weight: 10, when: { field: states, op: at_least, values: [2] }, quote: "Crews in more than one state means different forms for each one." }
+disqualifiers:
+  - { id: on-premise, plain: Requires software on their own servers, when: { field: on_premise_required, op: is, values: [true] }, quote: "If it has to run on their own servers, we say no." }
+banned_phrases:
+  - { phrase: compliant, quote: "I never say we make them compliant." }
+  - { phrase: compliance, quote: "Compliance is their job." }
+asks:
+  - Redwood Arbor Care was won, and no regulator reads their reports. Was the insurance company playing the same part?
+  - Crews in several states was true of most losses too. Is it a reason to buy, or just a sign of size?

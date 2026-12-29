@@ -1,0 +1,18 @@
+# The reviewer. A second look at a draft that already passed the code checks.
+id: reviewer
+version: 1
+purpose: Reads each paragraph of a draft beside the evidence it cites, and says whether every fact in it is stated by that evidence.
+hands_to: It can only object. An objection blocks the draft. A draft it does not object to still waits for a named person.
+may_read: [ paragraphs ]
+never_given:
+  - Any key or password
+  - The contact's email address, or the CRM record
+  - Evidence the paragraph did not cite
+  - Any way to approve, edit or write
+tools: []
+output: review
+limits: { max_input_chars: 40000, max_calls_per_run: 1 }
+refusals:
+  - WEAK_EVIDENCE
+  - REVIEW_INCOMPLETE
+evals: { file: evals/reviewer.yaml, min_cases: 10, must_not_cases: 5 }

@@ -1,0 +1,48 @@
+{
+  "organizations": [
+    {
+      "id": "s-401",
+      "name": "Larkspur Environmental",
+      "primary_domain": "larkspurenv.example",
+      "industry": "environmental",
+      "estimated_num_employees": 310,
+      "job_postings": [
+        {
+          "id": "p-1",
+          "title": "Senior Field Inspector",
+          "url": "https://larkspurenv.example/jobs/p-1",
+          "days_ago": 4
+        },
+        {
+          "id": "p-2",
+          "title": "Office Manager",
+          "url": "https://larkspurenv.example/jobs/p-2",
+          "days_ago": 2
+        }
+      ]
+    },
+    {
+      "id": "s-402",
+      "name": "Ironbridge Testing",
+      "primary_domain": "ironbridgetesting.example",
+      "industry": "safety inspection",
+      "estimated_num_employees": 260,
+      "job_postings": [
+        {
+          "id": "p-3",
+          "title": "Crane Inspector",
+          "url": "https://ironbridgetesting.example/jobs/p-3",
+          "days_ago": 7
+        }
+      ]
+    },
+    {
+      "id": "s-403",
+      "name": "Delta Environmental",
+      "primary_domain": "deltaenv.example",
+      "industry": "environmental",
+      "estimated_num_employees": 540,
+      "job_postings": []
+    }
+  ]
+}

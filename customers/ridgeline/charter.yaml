@@ -1,0 +1,17 @@
+# What the agent may do. Anything not listed is not allowed. The owner decides; the agent cannot change this.
+agent: Ridgeline signal agent
+owner: Dana Whitlock
+permissions:
+  - { id: may-score, action: score_account, allow: alone, plain: The agent may score accounts by itself, sources: [ { decision: Set by Dana Whitlock at install } ], status: confirmed, confirmed_by: Dana Whitlock, confirmed_at: 2026-12-27 }
+  - { id: may-draft, action: draft_outreach, allow: alone, plain: The agent may write drafts by itself, sources: [ { decision: Set by Dana Whitlock at install } ], status: confirmed, confirmed_by: Dana Whitlock, confirmed_at: 2026-12-27 }
+  - { id: may-create-task, action: create_task, allow: with_approval, plain: A CRM task needs a person's approval, sources: [ { decision: Set by Dana Whitlock at install } ], status: confirmed, confirmed_by: Dana Whitlock, confirmed_at: 2026-12-27 }
+  - { id: may-log-note, action: log_note, allow: with_approval, plain: A CRM note needs a person's approval, sources: [ { decision: Set by Dana Whitlock at install } ], status: confirmed, confirmed_by: Dana Whitlock, confirmed_at: 2026-12-27 }
+  - { id: no-email, action: send_email, allow: never, plain: The agent never sends email, sources: [ { decision: Set by Dana Whitlock at install } ], status: confirmed, confirmed_by: Dana Whitlock, confirmed_at: 2026-12-27 }
+limits:
+  - { id: daily-writes, limit: daily_writes, value: 20, plain: At most 20 CRM entries a day, sources: [ { decision: Set by Dana Whitlock at install } ], status: confirmed, confirmed_by: Dana Whitlock, confirmed_at: 2026-12-27 }
+  - { id: touch-gap, limit: days_between_touches, value: 30, plain: Leave an account alone for 30 days after contact, sources: [ { decision: Set by Dana Whitlock at install } ], status: confirmed, confirmed_by: Dana Whitlock, confirmed_at: 2026-12-27 }
+  - { id: max-words, limit: max_words, value: 120, plain: Emails stay under 120 words, sources: [ { decision: Set by Dana Whitlock at install } ], status: confirmed, confirmed_by: Dana Whitlock, confirmed_at: 2026-12-27 }
+  - { id: draft-life, limit: draft_expires_hours, value: 48, plain: A draft expires after 48 hours, sources: [ { decision: Set by Dana Whitlock at install } ], status: confirmed, confirmed_by: Dana Whitlock, confirmed_at: 2026-12-27 }
+  - { id: approval-life, limit: approval_expires_minutes, value: 15, plain: An approval must be used within 15 minutes, sources: [ { decision: Set by Dana Whitlock at install } ], status: confirmed, confirmed_by: Dana Whitlock, confirmed_at: 2026-12-27 }
+  - { id: never-contact, limit: never_contact_domains, value: [ piedmontpallet.example ], plain: Current clients are left to the account team, sources: [ { decision: Set by Dana Whitlock at install } ], status: confirmed, confirmed_by: Dana Whitlock, confirmed_at: 2026-12-27 }
+  - { id: banned-phrases, limit: banned_phrases, value: [ guarantee, circle back, just checking in, save you money ], plain: Never promise savings, sources: [ { quote: Never put a savings number in writing } ], status: confirmed, confirmed_by: Dana Whitlock, confirmed_at: 2026-12-27 }

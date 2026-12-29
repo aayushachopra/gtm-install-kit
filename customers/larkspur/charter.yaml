@@ -1,0 +1,17 @@
+# What the agent may do. Anything not listed is not allowed. The owner decides; the agent cannot change this.
+agent: Larkspur signal agent
+owner: Ruth Amaya
+permissions:
+  - { id: may-score, action: score_account, allow: alone, plain: The agent may score accounts by itself, sources: [ { decision: Set by Ruth Amaya at install } ], status: confirmed, confirmed_by: Ruth Amaya, confirmed_at: 2026-12-27 }
+  - { id: may-draft, action: draft_outreach, allow: alone, plain: The agent may write drafts by itself, sources: [ { decision: Set by Ruth Amaya at install } ], status: confirmed, confirmed_by: Ruth Amaya, confirmed_at: 2026-12-27 }
+  - { id: may-create-task, action: create_task, allow: with_approval, plain: A CRM task needs a person's approval, sources: [ { decision: Set by Ruth Amaya at install } ], status: confirmed, confirmed_by: Ruth Amaya, confirmed_at: 2026-12-27 }
+  - { id: may-log-note, action: log_note, allow: with_approval, plain: A CRM note needs a person's approval, sources: [ { decision: Set by Ruth Amaya at install } ], status: confirmed, confirmed_by: Ruth Amaya, confirmed_at: 2026-12-27 }
+  - { id: no-email, action: send_email, allow: never, plain: The agent never sends email, sources: [ { decision: Set by Ruth Amaya at install } ], status: confirmed, confirmed_by: Ruth Amaya, confirmed_at: 2026-12-27 }
+limits:
+  - { id: daily-writes, limit: daily_writes, value: 5, plain: At most 5 CRM entries a day, sources: [ { decision: Set by Ruth Amaya at install } ], status: confirmed, confirmed_by: Ruth Amaya, confirmed_at: 2026-12-27 }
+  - { id: touch-gap, limit: days_between_touches, value: 45, plain: Leave an account alone for 45 days after contact, sources: [ { decision: Set by Ruth Amaya at install } ], status: confirmed, confirmed_by: Ruth Amaya, confirmed_at: 2026-12-27 }
+  - { id: max-words, limit: max_words, value: 90, plain: Emails stay under 90 words, sources: [ { decision: Set by Ruth Amaya at install } ], status: confirmed, confirmed_by: Ruth Amaya, confirmed_at: 2026-12-27 }
+  - { id: draft-life, limit: draft_expires_hours, value: 48, plain: A draft expires after 48 hours, sources: [ { decision: Set by Ruth Amaya at install } ], status: confirmed, confirmed_by: Ruth Amaya, confirmed_at: 2026-12-27 }
+  - { id: approval-life, limit: approval_expires_minutes, value: 15, plain: An approval must be used within 15 minutes, sources: [ { decision: Set by Ruth Amaya at install } ], status: confirmed, confirmed_by: Ruth Amaya, confirmed_at: 2026-12-27 }
+  - { id: never-contact, limit: never_contact_domains, value: [ brandtmachine.example ], plain: Clients of the firm are left to their accountant, sources: [ { decision: Set by Ruth Amaya at install } ], status: confirmed, confirmed_by: Ruth Amaya, confirmed_at: 2026-12-27 }
+  - { id: banned-phrases, limit: banned_phrases, value: [ guarantee, just checking in, tax savings, cut your taxes, look for a controller ], plain: Never promise a tax result, sources: [ { decision: Set by Ruth Amaya at install } ], status: confirmed, confirmed_by: Ruth Amaya, confirmed_at: 2026-12-27 }

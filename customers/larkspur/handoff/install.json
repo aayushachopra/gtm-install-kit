@@ -1,0 +1,62 @@
+{
+  "customer": "larkspur",
+  "by": "a practice run on sample data",
+  "commit": "c8480cbc8f9cc1ba3099e00c4295a24eda730084",
+  "started": "2026-12-27T22:22:23.574Z",
+  "stopped": "2026-12-27T22:25:07.957Z",
+  "steps": [
+    {
+      "at": "2026-12-27T22:22:40.327Z",
+      "text": "Session 1: customer.yaml, interview, 15 deals and signed criteria",
+      "stage": 1
+    },
+    {
+      "at": "2026-12-27T22:23:44.641Z",
+      "text": "Session 2: rules compiled, one rejected, one unspoken rule accepted, 101 tests pass",
+      "stage": 2
+    },
+    {
+      "at": "2026-12-27T22:24:49.431Z",
+      "text": "Sessions 3 and 4: 6 drafts graded by both approvers, 3 planted drafts, go-live recorded",
+      "stage": 3
+    },
+    {
+      "at": "2026-12-27T22:25:07.144Z",
+      "text": "Stage 4: pause practiced, one misfire reported, fixed and closed",
+      "stage": 4
+    },
+    {
+      "at": "2026-12-27T22:25:07.548Z",
+      "text": "Problems written down, log closed",
+      "stage": 5
+    }
+  ],
+  "problems": [
+    {
+      "at": "2026-12-27T22:23:30.222Z",
+      "text": "The install guide never said to add sample accounts and test cases before the tests in step 2.6. Added to step 2.1.",
+      "stage": 2
+    },
+    {
+      "at": "2026-12-27T22:23:30.652Z",
+      "text": "The install guide never said to copy the words to ban into the charter. Added to step 2.3.",
+      "stage": 2
+    },
+    {
+      "at": "2026-12-27T22:23:43.763Z",
+      "text": "The charter changed in session 2, so the signed criteria no longer matched. The install guide did not say to sign again. Added to step 2.4.",
+      "stage": 2
+    },
+    {
+      "at": "2026-12-27T22:24:39.361Z",
+      "text": "Two reviewers could not tell that a planted draft was to someone who had opted out, because the page never said. Fixed in the engine: every draft now shows it.",
+      "stage": 3
+    }
+  ],
+  "result": {
+    "minutes": 2.7,
+    "customerFiles": 16,
+    "engineFiles": 2,
+    "engineLines": 7
+  }
+}

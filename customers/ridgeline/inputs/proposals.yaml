@@ -1,0 +1,14 @@
+# Proposed rules, taken from inputs/interview.md. The kit checks every quote and counts the deals itself.
+criteria:
+  - { id: industry, plain: Makes or distributes physical goods, weight: 30, when: { field: industry, op: in, values: [manufacturing, distribution] }, quote: "Manufacturers and distributors get it in the first meeting." }
+  - { id: size, plain: "300 to 2,500 employees", weight: 20, when: { field: employees, op: between, values: [300, 2500] }, quote: "Under three hundred people they can't afford us, and over twenty-five hundred they already have somebody like us inside." }
+  - { id: small-it-team, plain: IT team of 25 or fewer, weight: 20, when: { field: it_team, op: at_most, values: [25] }, quote: "If the IT team is small, the CIO is relieved to see us." }
+  - { id: southeast, plain: Based in the Southeast, weight: 15, when: { field: state, op: in, values: [GA, FL, NC, SC, TN, AL] }, quote: "We win when we can be on site by Tuesday. That means the Southeast." }
+  - { id: old-core-system, plain: Core system is 10 or more years old, weight: 15, when: { field: core_system_age, op: at_least, values: [10] }, quote: "If their main system is ten years old, they already know they have a problem." }
+disqualifiers:
+  - { id: lowest-price-bid, plain: Procurement is running a lowest-price bid, when: { field: lowest_price_bid, op: is, values: [true] }, quote: "If procurement runs it as a lowest-price bid, I'm out." }
+banned_phrases:
+  - { phrase: save you money, quote: "Never put a savings number in writing before we have seen their systems." }
+asks:
+  - Lowcountry Credit Union was won and does not make or ship anything. Was that the relationship, and would you take another one?
+  - How small is a small IT team? You did not give a number, so 25 comes from the deals.

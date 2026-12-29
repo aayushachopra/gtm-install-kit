@@ -1,0 +1,24 @@
+# The researcher. It reads a company's own job postings to find facts the CRM is missing.
+id: researcher
+version: 1
+purpose: Reads job postings a company published and proposes facts the CRM is missing about that company, each with the exact sentence that states it.
+hands_to: Code checks that each quote is in the posting, word for word, and that the answer is in the quote. What survives is a proposal. A named approver accepts or rejects each one, and only an accepted fact is used.
+may_read: [ questions, postings ]
+never_given:
+  - Any key or password
+  - The CRM record, the contacts or the score
+  - The company's name or domain, apart from what its postings say
+  - Any way to fetch a page, save a fact or change a record
+tools: []
+output: research
+limits: { max_input_chars: 40000, max_calls_per_run: 1 }
+refusals:
+  - UNKNOWN_FIELD
+  - UNKNOWN_POSTING
+  - QUOTE_TOO_SHORT
+  - QUOTE_NOT_FOUND
+  - SUSPICIOUS_QUOTE
+  - WRONG_TYPE
+  - VALUE_NOT_IN_QUOTE
+  - CONFLICTING_ANSWERS
+evals: { file: evals/researcher.yaml, min_cases: 16, must_not_cases: 8 }

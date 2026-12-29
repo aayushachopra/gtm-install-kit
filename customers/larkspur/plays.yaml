@@ -1,0 +1,47 @@
+# What to say, and the only results the agent may state.
+claims:
+  - { id: monthly-for-the-bank, plain: We took over the monthly statements for an Ohio manufacturer after its bank asked for them, sources: [ { deal: W01 } ], status: confirmed, confirmed_by: Ruth Amaya, confirmed_at: 2026-12-27 }
+  - { id: retired-bookkeeper, plain: We stepped in at an Ohio supply company when its bookkeeper retired after 22 years, sources: [ { deal: W02 } ], status: confirmed, confirmed_by: Ruth Amaya, confirmed_at: 2026-12-27 }
+
+plays:
+  - id: play-bank-loan
+    plain: The bank wants numbers now
+    signal: bank_loan
+    audience: [ Owner, President, CEO ]
+    guidance: Congratulate them. The loan usually comes with monthly reporting. Offer to look at what the bank asked for.
+    offers: [ 20-minute call ]
+    subject: "What your bank will want from {{company}}"
+    message:
+      - say: Hi {{first_name}},
+      - { say: "I saw that {{signal}}. Congratulations. Banks often ask for statements every month after a loan like that.", evidence: [ signal ] }
+      - { say: "{{claim.monthly-for-the-bank}}.", evidence: [ "claim:monthly-for-the-bank" ] }
+      - say: Would a 20-minute call help? Bring the reporting page of the loan agreement and we can go through it.
+      - say: "{{sender}}\n{{customer}}"
+    must_cite: [ signal, claim ]
+    budget_owner: [ CFO, Controller, Office Manager ]
+    follow_up:
+      - { day: 3, channel: phone, do: Call and ask when the bank wants its first report }
+      - { day: 9, channel: email, do: Send the list of what banks usually ask for }
+    sources: [ { deal: W01 } ]
+    status: confirmed
+    confirmed_by: Ruth Amaya
+    confirmed_at: 2026-12-27
+
+  - id: play-hiring-controller
+    plain: Before you hire a controller
+    signal: hiring_controller
+    audience: [ Owner, President, CEO ]
+    guidance: Respect the hire. Offer to cover the gap while they look, or to compare the two options.
+    offers: [ one-page comparison ]
+    subject: "While you look for finance help"
+    message:
+      - say: Hi {{first_name}},
+      - { say: "I saw that {{signal}}. That search can take a while, and the books do not wait.", evidence: [ signal ] }
+      - { say: "{{claim.retired-bookkeeper}}.", evidence: [ "claim:retired-bookkeeper" ] }
+      - say: "Would a one-page comparison be useful, hiring against handing it over, for {{company}}?"
+      - say: "{{sender}}\n{{customer}}"
+    must_cite: [ signal, claim ]
+    sources: [ { deal: W05 } ]
+    status: confirmed
+    confirmed_by: Ruth Amaya
+    confirmed_at: 2026-12-27

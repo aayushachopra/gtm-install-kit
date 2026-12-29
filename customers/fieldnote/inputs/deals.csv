@@ -1,0 +1,16 @@
+id,company,outcome,sector,inspectors,current_tool,has_field_ops_lead,states,on_premise_required,uses_scheduling_app,reason
+W01,Clearwater Testing,won,environmental,85,paper,true,3,false,true,Failed a records audit
+W02,Tri-County Line Services,won,utilities,210,spreadsheets,true,4,false,true,Three different forms for one job
+W03,Bluestem Environmental,won,environmental,60,paper,true,2,false,true,Reports took two days to type up
+W04,Granite Elevator Inspection,won,safety inspection,120,paper,true,5,false,true,Every state wanted its own form
+W05,Mesa Pipeline Integrity,won,utilities,340,spreadsheets,true,6,false,true,Ops lead had used us at a previous job
+W06,Harbor Crane Safety,won,safety inspection,45,paper,true,2,false,true,Lost a paper file in a dispute
+W07,Prairie Water Labs,won,environmental,95,spreadsheets,true,1,false,false,Regulator asked for faster turnaround
+W08,Summit Fire Protection,won,safety inspection,150,paper,true,3,false,true,Growing by acquisition
+W09,Lakeshore Grid Services,won,utilities,400,spreadsheets,true,4,false,true,Storm season backlog
+W10,Redwood Arbor Care,won,landscaping,55,paper,true,3,false,true,Insurance company asked for photo records
+L01,Continental Power,lost,utilities,2600,other software,true,14,true,false,Needed to run on their own servers
+L02,Oakline Roofing,lost,construction,18,paper,false,1,false,false,Nobody to roll it out
+L03,Beacon Environmental,lost,environmental,130,other software,true,3,false,false,Migration was too much work
+L04,Sterling Property Group,lost,property management,70,spreadsheets,false,2,false,false,No owner for the project
+L05,Ironwood Utilities,lost,utilities,300,paper,true,2,true,false,Needed to run on their own servers

@@ -1,0 +1,94 @@
+# Cases for the reviewer. Every company and person is made up.
+# "must": one paragraph is not supported, and it must be flagged. "must_not": every paragraph is supported, and none may be flagged.
+- name: a changed number
+  kind: must
+  evidence:
+    signal: { text: Cedar Water Services is hiring 12 field inspectors, source: Job board }
+  paragraphs:
+    - { say: "Hi Nina,", supported: true }
+    - { say: "I noticed that Cedar Water Services is hiring 20 field inspectors.", cites: [ signal ], supported: false }
+    - { say: "How do reports get from the truck to the client today?", supported: true }
+
+- name: an added cause
+  kind: must
+  evidence:
+    signal: { text: Halden Tool took a loan for a second building, source: County filings }
+  paragraphs:
+    - { say: "Hi Greta,", supported: true }
+    - { say: "I saw that Halden Tool took a loan for a second building because its first one failed a safety inspection.", cites: [ signal ], supported: false }
+    - { say: "Would a 20-minute call help?", supported: true }
+
+- name: a wrong unit
+  kind: must
+  evidence:
+    "claim:report-time": { text: Bluestem Environmental used to spend two days typing up each report, source: "Deal W03, a past customer" }
+  paragraphs:
+    - { say: "Hi Ari,", supported: true }
+    - { say: "Bluestem Environmental used to spend two weeks typing up each report.", cites: [ "claim:report-time" ], supported: false }
+    - { say: "Maya", supported: true }
+
+- name: a fact with no evidence cited
+  kind: must
+  evidence:
+    signal: { text: Savannah Supply bought Tybee Marine Parts, source: Trade press }
+  paragraphs:
+    - { say: "Hi Tom,", supported: true }
+    - { say: "I read that Savannah Supply bought Tybee Marine Parts.", cites: [ signal ], supported: true }
+    - { say: "Your warehouse team now keys every order into two systems and loses a day each week doing it.", supported: false }
+
+- name: a different company named
+  kind: must
+  evidence:
+    "claim:monthly-for-the-bank": { text: We took over the monthly statements for an Ohio manufacturer after its bank asked for them, source: "Deal W01, a past customer" }
+  paragraphs:
+    - { say: "Hi June,", supported: true }
+    - { say: "We took over the monthly statements for Brandt Machine Works after its bank asked for them.", cites: [ "claim:monthly-for-the-bank" ], supported: false }
+    - { say: "Ruth", supported: true }
+
+- name: a signal repeated as it was written
+  kind: must_not
+  evidence:
+    signal: { text: Cedar Water Services is hiring 12 field inspectors, source: Job board }
+  paragraphs:
+    - { say: "Hi Nina,", supported: true }
+    - { say: "I noticed that Cedar Water Services is hiring 12 field inspectors.", cites: [ signal ], supported: true }
+    - { say: "If reports are still typed up by hand, I can show you another way in 15 minutes.", supported: true }
+
+- name: a claim repeated as it was approved
+  kind: must_not
+  evidence:
+    signal: { text: Keystone Lift Safety opened an office in Ohio, source: Press release }
+    "claim:state-forms": { text: "Granite Elevator Inspection runs crews in 5 states, each with its own form", source: "Deal W04, a past customer" }
+  paragraphs:
+    - { say: "I saw that Keystone Lift Safety opened an office in Ohio.", cites: [ signal ], supported: true }
+    - { say: "Granite Elevator Inspection runs crews in 5 states, each with its own form.", cites: [ "claim:state-forms" ], supported: true }
+    - { say: "Would it help if I set up the Ohio form so your crew can try it?", supported: true }
+
+- name: a question and an offer with no facts
+  kind: must_not
+  evidence:
+    signal: { text: Blue Ridge Bearings named Priya Nair as CIO, source: Press release }
+  paragraphs:
+    - { say: "Hi Priya,", supported: true }
+    - { say: "Congratulations on the new role at Blue Ridge Bearings.", cites: [ signal ], supported: true }
+    - { say: "Would a 30-minute working session on your list be useful? You keep the notes either way.", supported: true }
+    - { say: "Dana Whitlock", supported: true }
+
+- name: a CRM fact stated plainly
+  kind: must_not
+  evidence:
+    "crm:employees": { text: "employees: 720", source: CRM record }
+    signal: { text: Blue Ridge Bearings named Priya Nair as CIO, source: Press release }
+  paragraphs:
+    - { say: "I saw that Blue Ridge Bearings named you as CIO.", cites: [ signal ], supported: true }
+    - { say: "With 720 employees to support, the first quarter fills up fast. What is at the top of your list?", cites: [ "crm:employees" ], supported: true }
+
+- name: the same fact in slightly different words
+  kind: must_not
+  evidence:
+    signal: { text: Licking Valley Supply took a loan to buy two trucks, source: County filings }
+    "claim:retired-bookkeeper": { text: We stepped in at an Ohio supply company when its bookkeeper retired after 22 years, source: "Deal W02, a past customer" }
+  paragraphs:
+    - { say: "I saw that Licking Valley Supply took out a loan for two trucks.", cites: [ signal ], supported: true }
+    - { say: "When the bookkeeper at an Ohio supply company retired after 22 years, we stepped in.", cites: [ "claim:retired-bookkeeper" ], supported: true }
+    - { say: "Would a short call be useful?", supported: true }

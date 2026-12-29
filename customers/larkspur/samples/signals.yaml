@@ -1,0 +1,10 @@
+# Made-up buying signals. In a real install these come from the customer's data provider.
+- { id: K01, type: bank_loan, domain: haldentool.example, detail: Halden Tool took a loan for a second building, source: County filings, days_ago: 14 }
+- { id: K02, type: hiring_controller, domain: wabashcabinet.example, detail: Wabash Cabinet is hiring a finance manager, source: Job board, days_ago: 5 }
+- { id: K03, type: bank_loan, domain: lickingvalley.example, detail: Licking Valley Supply took a loan to buy two trucks, source: County filings, days_ago: 33 }
+- { id: K04, type: hiring_controller, domain: raisinriver.example, detail: Raisin River Nursery is hiring a controller, source: Job board, days_ago: 11 }
+- { id: K05, type: bank_loan, domain: portageprint.example, detail: Portage Print took an equipment loan, source: County filings, days_ago: 48 }
+- { id: K06, type: hiring_controller, domain: meridianassay.example, detail: Meridian Assay is hiring a controller, source: LinkedIn, days_ago: 4 }
+- { id: K07, type: bank_loan, domain: sciotolandscaping.example, detail: Scioto Landscaping took a loan for new mowers, source: County filings, days_ago: 20 }
+- { id: K08, type: bank_loan, domain: fallscityvending.example, detail: Falls City Vending refinanced its trucks with a new bank loan, source: County filings, days_ago: 9 }
+- { id: K09, type: bank_loan, domain: brandtmachine.example, detail: Brandt Machine Works took a second loan, source: County filings, days_ago: 7 }

@@ -1,0 +1,7 @@
+{
+  "name": "gtm-install-kit",
+  "version": "1.0.0",
+  "description": "Install a governed sales agent for a new customer by interviewing the founder",
+  "author": { "name": "Aayush Chopra" },
+  "license": "MIT"
+}

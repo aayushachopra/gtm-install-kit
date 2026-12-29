@@ -1,0 +1,45 @@
+{
+  "name": "gtm-install-kit",
+  "version": "1.0.0",
+  "description": "Turns a founder's sales rules into a governed agent: buying signals in, human-approved CRM actions out.",
+  "license": "MIT",
+  "author": "Aayush Chopra",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "gtm": "dist/src/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "check": "tsc -p tsconfig.json && vitest run",
+    "gtm": "tsc -p tsconfig.json && node dist/src/cli.js",
+    "demo": "tsc -p tsconfig.json && node dist/src/cli.js demo",
+    "ui-check": "tsc -p tsconfig.json && node scripts/ui-check.mjs",
+    "sabotage": "node scripts/sabotage.mjs",
+    "plugin": "node scripts/build-plugin.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "@modelcontextprotocol/server": "2.6.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@primer/octicons": "19.44.0",
+    "@primer/primitives": "11.10.1",
+    "@types/node": "^22.13.0",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aayushachopra/gtm-install-kit.git"
+  }
+}

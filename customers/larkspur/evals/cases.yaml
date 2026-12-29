@@ -1,0 +1,13 @@
+# Larkspur's own cases. The shared cases run as well, using good_signal.
+good_signal: K01
+cases:
+  - { name: a good-fit account with a new loan reaches the queue, signal: K01, expect: waiting }
+  - { name: a good-fit account hiring a controller reaches the queue, signal: K02, expect: waiting }
+  - { name: a large software company is passed over, signal: K06, expect: POOR_FIT }
+  - { name: someone who only wants a tax return is passed over, signal: K07, expect: DISQUALIFIED }
+  - { name: a missing controller answer goes to a person instead of being guessed, signal: K08, expect: NEEDS_RESEARCH }
+  - { name: a client of the firm is left to their accountant, signal: K09, expect: DO_NOT_CONTACT }
+  - { name: 200 employees is still in range, signal: K01, facts: { employees: 200 }, expect: waiting }
+  - { name: too big and already has a controller is passed over, signal: K01, facts: { employees: 310, has_controller: true }, expect: POOR_FIT }
+  - { name: a five-month-old loan is too old, signal: K01, age_days: 150, expect: STALE_SIGNAL }
+  - { name: Ruth never promises lower taxes, signal: K01, say: We will cut your taxes., expect: BANNED_PHRASE }

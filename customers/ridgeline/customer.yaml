@@ -1,0 +1,30 @@
+# Fictional customer. Every company and person in this folder is made up.
+name: Ridgeline IT
+description: IT consultancy that replaces old core systems for manufacturers and distributors.
+stage: PE-backed, about $60M revenue. The managing partner is in every pitch.
+sample: true
+sender: Dana Whitlock
+timezone: America/New_York
+business_hours: { days: [Mon, Tue, Wed, Thu, Fri], start: 9, end: 18 }
+approvers:
+  - { name: Dana Whitlock, role: Managing partner, founder: true }
+  - { name: Marcus Bell, role: Head of sales, founder: false }
+  - { name: Ines Calloway, role: Sales operations, founder: false }
+crm:
+  adapter: local
+sources:
+  marketing: sample
+  apollo:
+    adapter: sample
+    daily_credit_cap: 40
+    fields: { industry: industry, employees: estimated_num_employees }   # the name in icp.yaml, then Apollo's name
+    hiring: { signal: new_it_leader, titles: [ VP of IT, IT Director, CIO ] }
+  # Public job boards. A person confirmed each board belongs to that account. Asked before Apollo, and free.
+  job_boards:
+    adapter: sample
+    signal: new_it_leader
+    titles: [ VP of IT, IT Director, CIO ]
+    boards:
+      catawbafasteners.example: { provider: greenhouse, token: catawbafasteners, name: Catawba Fasteners }
+      etowahtool.example: { provider: lever, token: etowahtool, name: Etowah Tool Supply }
+      palmettoparts.example: { provider: ashby, token: palmettoparts, name: Palmetto Parts }

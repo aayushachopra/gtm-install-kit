@@ -1,0 +1,45 @@
+{
+  "boards": {
+    "larkspurenv.example": [
+      {
+        "id": "jb-lark-1",
+        "title": "Senior Field Inspector",
+        "url": "https://jobs.example/larkspurenv/1",
+        "days_ago": 4,
+        "text": "Larkspur Environmental inspects storm water sites for towns and builders. You will lead a crew of four and sign off each site visit. Every inspection is still written up on paper and typed into a report the next morning. Crews cover Utah and Idaho. A clean driving record is required."
+      },
+      {
+        "id": "jb-lark-2",
+        "title": "Office Manager",
+        "url": "https://jobs.example/larkspurenv/2",
+        "days_ago": 2,
+        "text": "You will run the front office in Ogden and keep the schedule for the field crews. The role reports to the Director of Field Operations. Payroll experience helps."
+      }
+    ],
+    "ironbridgetesting.example": [
+      {
+        "id": "jb-iron-1",
+        "title": "Crane Inspector",
+        "url": "https://jobs.example/ironbridgetesting/1",
+        "days_ago": 7,
+        "text": "Ironbridge Testing certifies cranes and hoists at ports and plants. You will inspect overhead cranes and record each finding the same day. Our 95 inspectors work across three states. Travel is about half of each month."
+      }
+    ],
+    "rivertest.example": [
+      {
+        "id": "jb-river-1",
+        "title": "Field Technician",
+        "url": "https://jobs.example/rivertest/1",
+        "days_ago": 10,
+        "text": "River Test Labs samples river and well water for county health departments. You will collect samples, label them and log each site visit. Today our crews record every inspection in spreadsheets and email them to the office each evening. The lab is in Boise and crews cover two states."
+      },
+      {
+        "id": "jb-river-2",
+        "title": "Lab Analyst",
+        "url": "https://jobs.example/rivertest/2",
+        "days_ago": 18,
+        "text": "You will run metals and nutrient tests in the Boise lab. A chemistry degree is required. The lab works a four-day week."
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+# Who they should sell to. "gtm compile" fills this in.
+work_at: 70
+criteria:
+  - id: regulated-work
+    plain: A regulator reads their inspection reports
+    when:
+      field: sector
+      op: in
+      value:
+        - environmental
+        - utilities
+        - safety inspection
+    weight: 20
+    sources:
+      - quote: If a regulator reads their reports, they feel the pain every single week.
+      - deal: W01
+      - deal: W02
+      - deal: W03
+    status: confirmed
+    confirmed_by: Maya Torres
+    confirmed_at: 2026-12-27
+  - id: crew-size
+    plain: 40 to 500 inspectors
+    when:
+      field: inspectors
+      op: between
+      value:
+        - 40
+        - 500
+    weight: 20
+    sources:
+      - quote: Forty inspectors is where paper falls apart. Past five hundred they want a year of security review.
+      - deal: W01
+      - deal: W02
+      - deal: W03
+    status: confirmed
+    confirmed_by: Maya Torres
+    confirmed_at: 2026-12-27
+  - id: no-tool-yet
+    plain: Still on paper or spreadsheets
+    when:
+      field: current_tool
+      op: in
+      value:
+        - paper
+        - spreadsheets
+    weight: 25
+    sources:
+      - quote: If they already bought a tool, I'm selling a migration, and I lose those.
+      - deal: W01
+      - deal: W02
+      - deal: W03
+    status: confirmed
+    confirmed_by: Maya Torres
+    confirmed_at: 2026-12-27
+  - id: field-ops-lead
+    plain: Someone's job is field operations
+    when:
+      field: has_field_ops_lead
+      op: is
+      value: true
+    weight: 25
+    sources:
+      - quote: Without that person nobody rolls it out.
+      - deal: W01
+      - deal: W02
+      - deal: W03
+    status: confirmed
+    confirmed_by: Maya Torres
+    confirmed_at: 2026-12-27
+  - id: many-states
+    plain: Crews in two or more states
+    when:
+      field: states
+      op: at_least
+      value: 2
+    weight: 10
+    sources:
+      - quote: Crews in more than one state means different forms for each one.
+      - deal: W01
+      - deal: W02
+      - deal: W03
+    status: confirmed
+    confirmed_by: Maya Torres
+    confirmed_at: 2026-12-27
+  - id: unspoken-uses-scheduling-app
+    plain: "Unspoken: Uses scheduling app: yes"
+    when:
+      field: uses_scheduling_app
+      op: is
+      value: true
+    weight: 10
+    sources:
+      - deal: W01
+      - deal: W02
+      - deal: W03
+    status: proposed
+disqualifiers:
+  - id: on-premise
+    plain: Requires software on their own servers
+    when:
+      field: on_premise_required
+      op: is
+      value: true
+    sources:
+      - quote: If it has to run on their own servers, we say no.
+      - deal: L01
+      - deal: L05
+    status: confirmed
+    confirmed_by: Maya Torres
+    confirmed_at: 2026-12-27

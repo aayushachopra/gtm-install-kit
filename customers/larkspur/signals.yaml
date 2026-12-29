@@ -1,0 +1,4 @@
+# Which news is worth acting on, and for how long.
+signals:
+  - { id: sig-bank-loan, type: bank_loan, plain: They took a bank loan, freshness_days: 120, weight: 3, sources: [ { deal: W01 }, { deal: W10 } ], status: confirmed, confirmed_by: Ruth Amaya, confirmed_at: 2026-12-27 }
+  - { id: sig-hiring-controller, type: hiring_controller, plain: They are hiring a controller or finance manager, freshness_days: 45, weight: 2, sources: [ { deal: W05 } ], status: confirmed, confirmed_by: Ruth Amaya, confirmed_at: 2026-12-27 }

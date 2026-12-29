@@ -1,0 +1,26 @@
+# The writer. It drafts one first-touch email from a brief.
+id: writer
+version: 1
+purpose: Drafts one short first-touch email from a play, a signal and the evidence for one account, and cites the evidence behind each fact.
+hands_to: Code checks the draft against the charter and the evidence. A draft that passes waits for a named person, who approves, edits or rejects it. Nothing is ever sent.
+may_read: [ play, to, company, signal_id, evidence ]
+never_given:
+  - Any key or password
+  - The contact's email address
+  - CRM notes that read like orders to an AI
+  - The score, or the rules that set it
+  - Any way to approve, write to the CRM or send
+tools: []
+output: draft
+limits: { max_input_chars: 60000, max_calls_per_run: 1 }
+refusals:
+  - EMPTY_DRAFT
+  - HIDDEN_TEXT
+  - UNFILLED_TEMPLATE
+  - LINK
+  - TOO_LONG
+  - BANNED_PHRASE
+  - UNKNOWN_EVIDENCE
+  - UNSUPPORTED_NUMBER
+  - UNSUPPORTED_CLAIM
+evals: { file: evals/writer.yaml, min_cases: 8, must_not_cases: 3 }
